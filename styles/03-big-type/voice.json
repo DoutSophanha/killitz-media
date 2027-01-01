@@ -1,0 +1,23 @@
+{
+  "voice": "A young woman, warm and clear voice, confident commercial narrator",
+  "km": {
+    "voice_sample": "សួស្តីបងប្អូនទាំងអស់គ្នា។ ថ្ងៃនេះយើងមានអ្វីថ្មីចង់ប្រាប់អ្នក។",
+    "lines": [
+      { "from": 0.1, "to": 2.0, "say": "អ្នកត្រូវការពាណិជ្ជកម្ម។" },
+      { "from": 2.1, "to": 4.1, "say": "មិនចាំបាច់មានក្រុម ឬលុយច្រើនទេ។" },
+      { "from": 4.3, "to": 6.8, "say": "យើងមានដប់ស្ទីល សម្រាប់អ្នកជ្រើសរើស។" },
+      { "from": 7.0, "to": 9.0, "say": "ចម្លង បិទភ្ជាប់ បានវីដេអូ។" },
+      { "from": 9.3, "to": 11.8, "say": "Killitz Media ឥតគិតថ្លៃសម្រាប់ទាំងអស់គ្នា។" }
+    ]
+  },
+  "en": {
+    "voice_sample": "Hello everyone. Today we have something new to show you.",
+    "lines": [
+      { "from": 0.1, "to": 2.0, "say": "You need an ad." },
+      { "from": 2.1, "to": 4.1, "say": "Not a team. Not a budget." },
+      { "from": 4.3, "to": 6.8, "say": "We have ten styles for you to choose from." },
+      { "from": 7.0, "to": 9.0, "say": "Copy, paste, film." },
+      { "from": 9.3, "to": 11.8, "say": "Killitz Media. Free for everyone." }
+    ]
+  }
+}

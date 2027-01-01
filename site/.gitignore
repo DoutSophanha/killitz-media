@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+public/media/
+src/lib/styles.json
+src/components/logo.json
+src/app/fonts/
+src/app/icon.svg
+next-env.d.ts
+*.tsbuildinfo
