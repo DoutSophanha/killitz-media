@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { PhoneStart } from "@/components/phone-start"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteVideo } from "@/components/site-video"
 import { StyleGallery } from "@/components/style-gallery"
@@ -15,6 +16,7 @@ const STEPS = [
 export default function Home() {
   return (
     <>
+      <PhoneStart />
       <main>
         <section className="mx-auto flex max-w-6xl flex-col items-center gap-10 px-4 pt-14 sm:px-6 sm:pt-20">
           <div className="flex flex-col items-center gap-6 text-center">

@@ -110,6 +110,8 @@ const render = async (film) => {
       ffmpeg("-i", silent, "-an", "-vf", "fps=30,scale=960:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "900k", "-bufsize", "1800k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", path.join(dir, "card.mp4"));
       execFileSync("img2webp", ["-loop", "0", "-lossy", "-q", "62", "-m", "4", "-d", "67", ...list, "-o", path.join(dir, "preview.webp")], { stdio: "ignore" });
     }
+    // For the phone pages: a cover, and the first picture, which shows while the video loads.
+    if (size === "tall") for (const [name, at] of [["poster", poster], ["start", 0]]) ffmpeg("-ss", String(at), "-i", silent, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", path.join(dir, `${name}-vertical.jpg`));
     await page.close();
     console.log(`${film} ${size}: ${seconds}s in ${Math.round((Date.now() - began) / 1000)}s`);
   }

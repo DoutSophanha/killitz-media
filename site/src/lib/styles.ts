@@ -11,4 +11,4 @@ export const feed = ["13", "03", "11", "05", "14", "01", "15", "09", "12", "10",
   .filter((s) => s !== undefined)
   .concat(styles.filter((s) => Number(s.id.slice(0, 2)) > 15))
 
-export const media = (id: string, file: "sample.mp4" | "sample-vertical.mp4" | "card.mp4" | "poster.jpg") => `/media/${id}/${file}`
+export const media = (id: string, file: "sample.mp4" | "sample-vertical.mp4" | "card.mp4" | "poster.jpg" | "poster-vertical.jpg" | "start-vertical.jpg") => `/media/${id}/${file}`

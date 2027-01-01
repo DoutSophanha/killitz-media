@@ -2,14 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Clapperboard, House, LayoutGrid } from "lucide-react"
+import { House, LayoutGrid, UserRound } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 const LINKS = [
-  { name: "Home", href: "/", icon: House, on: (path: string) => path === "/" },
-  { name: "For You", href: "/feed/", icon: Clapperboard, on: (path: string) => path.startsWith("/feed") },
-  { name: "Styles", href: "/#styles", icon: LayoutGrid, on: (path: string) => path.startsWith("/styles") },
+  { name: "For You", href: "/feed/", icon: House, on: (path: string) => path.startsWith("/feed") },
+  { name: "Styles", href: "/#styles", icon: LayoutGrid, on: (path: string) => path === "/" || path.startsWith("/styles") },
+  { name: "Profile", href: "/profile/", icon: UserRound, on: (path: string) => path.startsWith("/profile") },
 ]
 
 /** The bar at the bottom of a phone. It is black under the videos, like the rest of that page. */

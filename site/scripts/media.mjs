@@ -6,7 +6,7 @@ const site = path.resolve(import.meta.dirname, ".."), root = path.resolve(site, 
 const styles = readdirSync(path.join(root, "styles")).filter((d) => /^\d\d-/.test(d)).sort().map((id) => {
   const from = path.join(root, "styles", id), to = path.join(site, "public/media", id)
   mkdirSync(to, { recursive: true })
-  for (const f of ["sample.mp4", "sample-vertical.mp4", "card.mp4", "poster.jpg"]) {
+  for (const f of ["sample.mp4", "sample-vertical.mp4", "card.mp4", "poster.jpg", "poster-vertical.jpg", "start-vertical.jpg"]) {
     if (!existsSync(path.join(from, f))) throw new Error(`${id}/${f} is missing. Run: npm run film -- ${id}`)
     copyFileSync(path.join(from, f), path.join(to, f))
   }

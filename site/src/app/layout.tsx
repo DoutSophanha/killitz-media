@@ -14,12 +14,18 @@ export const metadata: Metadata = {
   description: "Fifteen ad styles with a clear prompt and a real sample video. Copy one, paste it into your AI coding tool, and get a commercial. Free and open source.",
 }
 
+const PHONE_START = `if (location.pathname === "/" && !location.hash && !location.search && matchMedia("(max-width: 39.99rem)").matches) location.replace("/feed/")`
+
 /** The page uses the whole phone screen, also behind the rounded corners. */
 export const viewport: Viewport = { viewportFit: "cover" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${geist.variable} ${mono.variable}`}>
+      <head>
+        {/* Runs before anything is drawn, so a phone never shows the big page first. */}
+        <script>{PHONE_START}</script>
+      </head>
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteHeader />
