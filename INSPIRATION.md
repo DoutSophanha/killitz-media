@@ -15,6 +15,18 @@ Famous ads teach technique. We took one lesson from each and made something new 
 | One Line | UPS "Whiteboard", 2007 | One marker can explain a whole company | [MediaPost](https://www.mediapost.com/publications/article/115614/azula-passes-his-50th-whiteboard-drawing-for-u.html) |
 | Close-Up | Google "Parisian Love", 2010 | A screen alone can tell a love story | [CS Monitor](https://www.csmonitor.com/Technology/Horizons/2010/0208/Google-scores-with-Paris-Super-Bowl-ad) |
 | Dot Field | Sony Bravia "Balls", 2005 | One simple thing in a huge number is beautiful | [PetaPixel](https://petapixel.com/2025/03/12/that-time-a-film-crew-let-250000-bouncy-balls-free-through-san-francisco), [D&AD](https://www.dandad.org/insights/awards/sony-balls-case-study-insights) |
+| One Window | John Lewis "Man on the Moon", 2015 | One lonely person, seen by one other person, is a whole story | [It's Nice That](https://www.itsnicethat.com/articles/john-lewis-christmas-ad-2015), [Creative Bloq](https://creativebloq.com/advertising/john-lewis-christmas-advert-make-you-cry-111517698) |
+| Three Inks | Extra Gum "Origami", 2013 | A small thing, kept for years, shows how a child grows | [Adweek](https://www.adweek.com/brand-marketing/ad-day-extra-gum-wraps-one-years-sweetest-love-stories-167437/) |
+| Comic Strip | Snickers "You're Not You When You're Hungry", 2010 | Show the problem as a different person. The product brings the real one back | [PR Newswire](https://prnewswire.com/news-releases/snickersr-kicks-off-new-advertising-campaign-at-super-bowl-xliv-82931857.html) |
+| Pixel Quest | Coca-Cola "Video Game", 2006 | Put a tough hero in a game, and let them be kind | [Ad Age](https://adage.com/super-bowl/super-bowl-commercial-archive/2007/coca-cola-video-game/), [SHOOT](https://shootonline.com/article/top-spot-week-coca-colas-video-game) |
+| Shadow Theatre | Lotte Reiniger "The Secret of the Marquise" for Nivea, 1922 | Cut paper and one lamp are enough for a whole world | [Criterion Channel](https://criterionchannel.com/the-secret-of-the-marquise), [Wikipedia](https://en.wikipedia.org/wiki/Lotte_Reiniger) |
+
+## Two newer story ads
+
+| Ad | Year | The lesson | Try it in |
+|---|---|---|---|
+| [Intermarché "Unloved"](https://www.thisiscolossal.com/2025/12/intermarche-unloved-animated-christmas-ad/) | 2025 | The one nobody likes learns something new, and gets a seat at the table | [One Window](styles/11-one-window/PROMPT.md) |
+| [Telstra "Better on a Better Network"](https://www.adweek.com/creativity/telstras-cinematic-spot-wins-cannes-lions-film-craft-grand-prix/) | award in 2025 | Many tiny handmade films can say one thing together | [Soft Clay](styles/07-soft-clay/PROMPT.md) |
 
 ## 50 more great ads, by type of business
 
@@ -114,6 +126,19 @@ One lesson from each, and the style here that fits that lesson best. Learn the i
 | ["This Is Your Brain on Drugs"](https://en.wikipedia.org/wiki/This_Is_Your_Brain_on_Drugs) | 1987 | One egg, one pan, one sentence | [White Studio](styles/02-white-studio/PROMPT.md) |
 | [Rainforest Alliance "Follow the Frog"](https://laughingsquid.com/follow-the-frog-clever-video-promotes-rainforest-alliance-products/) | 2012 | Joke about doing too much, then ask for one tiny thing | [Paper Cut](styles/06-paper-cut/PROMPT.md) |
 | [Save the Children "Most Shocking Second a Day"](https://en.wikipedia.org/wiki/If_London_Were_Syria) | 2014 | One second a day shows a whole year, and brings a far problem home | [Close-Up](styles/09-close-up/PROMPT.md) |
+
+## More open prompt collections
+
+Other people on GitHub who share prompts for AI videos and ads. We looked at how they are built and copied nothing. Check the license before you use one.
+
+| Collection | What is in it | License |
+|---|---|---|
+| [awesome-claude-video-skills](https://github.com/zhuyansen/awesome-claude-video-skills) | Skills that let Claude make videos | Not clear |
+| [awesome-image-video-prompts](https://github.com/ai-boost/awesome-image-video-prompts) | Prompts for AI pictures and videos | GPL-3.0 |
+| [ai-shortfilm-prompts](https://github.com/jnMetaCode/ai-shortfilm-prompts) | Prompts for short films | MIT, some parts have their own license |
+| [awesome-ai-video-prompts](https://github.com/Li-Evan/awesome-ai-video-prompts) | Prompts for AI videos | CC-BY-4.0 |
+| [awesome-ad-video-prompts](https://github.com/LichAmnesia/awesome-ad-video-prompts) | Prompts for ad videos | Not clear |
+| [ai-video-ad-prompts](https://github.com/theakasharma/ai-video-ad-prompts) | Prompts for video ads | MIT |
 
 ## Launch posts worth a look
 

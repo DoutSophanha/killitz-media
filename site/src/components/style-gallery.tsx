@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react"
 
 import { StyleCard } from "@/components/style-card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { categories, styles } from "@/lib/styles"
+import { categories, feed } from "@/lib/styles"
 
 const ALL = "All"
 
@@ -21,8 +21,8 @@ export function StyleGallery() {
     setChosen(next)
     history.replaceState(null, "", next === ALL ? location.pathname : `${location.pathname}?for=${encodeURIComponent(next)}`)
   }
-  const found = chosen === ALL ? styles : styles.filter((s) => s.categories.includes(chosen))
-  const ideas = chosen === ALL ? [] : styles.flatMap((style) => style.ideas.filter((i) => i.category === chosen).map((idea) => ({ ...idea, style })))
+  const found = chosen === ALL ? feed : feed.filter((s) => s.categories.includes(chosen))
+  const ideas = chosen === ALL ? [] : feed.flatMap((style) => style.ideas.filter((i) => i.category === chosen).map((idea) => ({ ...idea, style })))
   return (
     <div className="flex flex-col gap-8">
       <ToggleGroup aria-label="Type of business" variant="outline" value={[chosen]} onValueChange={(value) => choose(value[0] ?? ALL)} className="flex-wrap">

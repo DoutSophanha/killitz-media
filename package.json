@@ -1,7 +1,7 @@
 {
   "name": "killitz-media",
   "version": "1.0.0",
-  "description": "10 ad styles you can paste into an AI coding tool. Each one has a clear prompt and a real sample ad, drawn completely in code.",
+  "description": "15 ad styles you can paste into an AI coding tool. Each one has a clear prompt and a real sample ad, drawn completely in code.",
   "license": "MIT",
   "type": "module",
   "scripts": {

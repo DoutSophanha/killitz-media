@@ -1,11 +1,11 @@
 ---
 name: killitz-media
-description: Make a short commercial for the user's product, drawn completely in code, in one of ten clean styles (dark studio, white studio, big type, swiss grid, clear glass, paper cut, soft clay, one line, close-up, dot field). Use it when someone asks for an ad, a commercial, a launch video, a promo, a teaser or a product video.
+description: Make a short commercial for the user's product, drawn completely in code, in one of fifteen clean styles (dark studio, white studio, big type, swiss grid, clear glass, paper cut, soft clay, one line, close-up, dot field, one window, three inks, comic strip, pixel quest, shadow theatre). Use it when someone asks for an ad, a commercial, a launch video, a promo, a teaser or a product video.
 ---
 
 # Killitz Media
 
-Ten ad styles. Each one has a full prompt in `styles/<style>/PROMPT.md` and a finished example next to it.
+Fifteen ad styles. Each one has a full prompt in `styles/<style>/PROMPT.md` and a finished example next to it.
 
 ## 1. Learn the product
 
@@ -29,6 +29,11 @@ If the user named a style, use it. Otherwise choose one, say why in one sentence
 | `08-one-line` | Services and how something works |
 | `09-close-up` | Apps and websites |
 | `10-dot-field` | Data, AI, music, science |
+| `11-one-window` | Charities, neighbours, delivery, a feeling |
+| `12-three-inks` | Schools, books, things that grow with people |
+| `13-comic-strip` | Snacks, games, jokes, young people |
+| `14-pixel-quest` | Apps, developer tools, courses, launches |
+| `15-shadow-theatre` | Travel, hotels, culture, stories from a place |
 
 ## 3. Follow the prompt
 

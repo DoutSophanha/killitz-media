@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
+import { FollowStep } from "@/components/follow-step"
 import { PromptBuilder } from "@/components/prompt-builder"
 import { SiteFooter } from "@/components/site-footer"
 import { StyleCard } from "@/components/style-card"
@@ -71,7 +72,9 @@ export default async function StylePage({ params }: Props) {
             <h2 id="prompt-title" className="text-3xl font-semibold tracking-tight">Make this type of video</h2>
             <p className="text-muted-foreground max-w-2xl">Fill in your product, copy the prompt, and paste it into an AI coding tool that is open in your project folder. It shows you the story first, then draws, renders and checks the video.</p>
           </div>
-          <PromptBuilder prompt={style.prompt} name={style.name} />
+          <FollowStep>
+            <PromptBuilder prompt={style.prompt} name={style.name} />
+          </FollowStep>
         </section>
 
         <section aria-labelledby="story-title" className="flex flex-col gap-8">
@@ -80,7 +83,7 @@ export default async function StylePage({ params }: Props) {
             {style.story.map(({ time, see }) => (
               <li key={time} className="flex flex-col gap-2 border-t pt-4">
                 <span className="text-sm font-medium tabular-nums">{time}</span>
-                <p className="text-muted-foreground text-sm leading-relaxed">{see.replaceAll("`", "")}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">{see.replace(/`|\*\*/g, "")}</p>
               </li>
             ))}
           </ol>

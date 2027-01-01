@@ -39,8 +39,8 @@ for (const [name, svg] of Object.entries(files)) {
   await shoot(svg.replace("<svg ", `<svg width="${w}" height="${h}" `), w, h, path.join(out, `${name}.png`));
 }
 
-// The cover: all ten samples on a wall, with the logo in front. Also the right size for a GitHub social preview.
-const styles = ["05-clear-glass", "04-swiss-grid", "01-dark-studio", "07-soft-clay", "09-close-up", "10-dot-field", "06-paper-cut", "02-white-studio", "03-big-type", "08-one-line"];
+// The cover: ten of the samples on a wall, with the logo in front. Also the right size for a GitHub social preview.
+const styles = ["05-clear-glass", "13-comic-strip", "01-dark-studio", "15-shadow-theatre", "04-swiss-grid", "10-dot-field", "12-three-inks", "11-one-window", "14-pixel-quest", "07-soft-clay"];
 if (styles.every((s) => existsSync(path.join(root, "styles", s, "poster.jpg")))) {
   const pics = Object.fromEntries(await Promise.all(styles.map(async (s) => [s, (await readFile(path.join(root, "styles", s, "poster.jpg"))).toString("base64")])));
   const row = (list, shift) => `<div class="row" style="transform:translateX(${shift}px)">${list.map((s) => `<img src="data:image/jpeg;base64,${pics[s]}">`).join("")}</div>`;

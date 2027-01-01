@@ -10,7 +10,7 @@ const mono = localFont({ src: "./fonts/GeistMono.woff2", variable: "--font-geist
 
 export const metadata: Metadata = {
   title: { default: "Killitz Media: ad prompts you can copy", template: "%s · Killitz Media" },
-  description: "Ten ad styles with a clear prompt and a real sample video. Copy one, paste it into your AI coding tool, and get a commercial. Free and open source.",
+  description: "Fifteen ad styles with a clear prompt and a real sample video. Copy one, paste it into your AI coding tool, and get a commercial. Free and open source.",
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

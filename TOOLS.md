@@ -65,7 +65,7 @@ Killitz Media itself uses only [three.js](https://github.com/mrdoob/three.js), [
 
 ## AI pictures, anime and sound
 
-These make pictures or sound with AI models. Our ten styles don't use them, because every sample here is drawn in code.
+These make pictures or sound with AI models. Our styles don't use them, because every sample here is drawn in code.
 
 | Tool | What it does | License |
 |---|---|---|
