@@ -1,9 +1,11 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 
 import { Feed } from "@/components/feed"
 import { feed } from "@/lib/styles"
 
 export const metadata: Metadata = { title: "For You", description: "Every Killitz Media sample ad, one after the other." }
+
+export const viewport: Viewport = { viewportFit: "cover", themeColor: "#000000" }
 
 export default function FeedPage() {
   return (

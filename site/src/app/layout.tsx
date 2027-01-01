@@ -1,7 +1,8 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local"
 import { ThemeProvider } from "next-themes"
 
+import { MobileNav } from "@/components/mobile-nav"
 import { SiteHeader } from "@/components/site-header"
 import "./globals.css"
 
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
   description: "Fifteen ad styles with a clear prompt and a real sample video. Copy one, paste it into your AI coding tool, and get a commercial. Free and open source.",
 }
 
+/** The page uses the whole phone screen, also behind the rounded corners. */
+export const viewport: Viewport = { viewportFit: "cover" }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${geist.variable} ${mono.variable}`}>
@@ -20,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteHeader />
           {children}
+          <MobileNav />
         </ThemeProvider>
       </body>
     </html>

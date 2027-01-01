@@ -12,3 +12,13 @@ export function Logo({ className }: { className?: string }) {
     </svg>
   )
 }
+
+/** Only the star, for small places. */
+export function LogoMark({ className }: { className?: string }) {
+  const size = logo.viewBox.split(" ")[3]
+  return (
+    <svg viewBox={`0 0 ${size} ${size}`} aria-hidden className={className}>
+      <path fill="currentColor" transform={logo.move} d={logo.mark} />
+    </svg>
+  )
+}
