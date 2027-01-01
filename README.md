@@ -118,7 +118,7 @@ It reads the prompts and videos from this folder. Add a style here and it shows 
 ## More
 
 - [STANDARD.md](STANDARD.md): what every prompt here must have, and why
-- [INSPIRATION.md](INSPIRATION.md): the famous ads we learned from, with sources
+- [INSPIRATION.md](INSPIRATION.md): 61 famous ads and one lesson from each, 50 of them sorted by type of business
 - [TOOLS.md](TOOLS.md): open source tools for making ads, with their licenses
 - [CONTRIBUTING.md](CONTRIBUTING.md): add your own style
 - [brand/](brand/README.md): the logo and how to use it
