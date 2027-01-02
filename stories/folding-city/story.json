@@ -1,0 +1,64 @@
+{
+  "title": "The City That Folds",
+  "group": "Movies",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Bend the rules.",
+  "idea": "The street in front of you lifts up and becomes the sky.",
+  "famous": {
+    "what": "Inception (2010)",
+    "url": "https://en.wikipedia.org/wiki/Inception"
+  },
+  "learn": [
+    "Start with a street that everybody knows.",
+    "Bend it slowly along one clean line.",
+    "Put one small, calm person in front to show the size."
+  ],
+  "why": "One impossible move, done slowly, is stronger than a hundred effects.",
+  "good": "property, travel, tech, cars, architects",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who is watching",
+      "example": "a small person in a yellow coat"
+    },
+    {
+      "slot": "CITY",
+      "label": "The city",
+      "example": "a clean modern city with a long straight road"
+    },
+    {
+      "slot": "COLORS",
+      "label": "The colors",
+      "example": "white buildings, blue windows, green trees"
+    },
+    {
+      "slot": "TIME",
+      "label": "Time of day",
+      "example": "early morning"
+    }
+  ],
+  "look": "Clean 3D model of a city, simple shapes, neat rows of windows. {COLORS}.",
+  "camera": "Low behind the hero, then slowly backward and up, so that we see the whole fold.",
+  "light": "{TIME}. Long soft shadows that move over the houses when the street lifts.",
+  "sound": "One deep, slow horn note that grows. Far away, a low rumble. Then silence and a bird.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{HERO} stands on the road in {CITY}. Cars go by."
+    },
+    {
+      "time": "2–4 s",
+      "see": "Far away, the road starts to lift like a page."
+    },
+    {
+      "time": "4–6 s",
+      "see": "The street stands straight up, then bends over the hero. The cars keep driving."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The city is above and below. {HERO} looks up at the people who look down."
+    }
+  ],
+  "avoid": "Broken buildings, dust and fire. People in danger. A shaking camera."
+}
