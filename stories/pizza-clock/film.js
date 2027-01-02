@@ -1,0 +1,31 @@
+// A pizza is a clock. Every hour one more slice is gone.
+import { dot, ease, line, mix, rand, span, story, tune } from "../../kit/story.js";
+import { box } from "../../kit/util.js";
+
+const N = 12, A = (Math.PI * 2) / N, SKIN = ["#f0c19a", "#8b5a3c", "#d9a07a", "#5f3b28", "#e8b088"], SLEEVE = ["#2f6fe0", "#fff3dd", "#1f8f6a", "#ffc22e", "#7b3fb5"];
+/** One slice. The tip is at 0, 0 and the crust is up. */
+const slice = (ctx, R, n) => {
+  const h = A / 2, wedge = (r, c, pad = 0.006) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, -Math.PI / 2 - h + pad, -Math.PI / 2 + h - pad); ctx.closePath(); ctx.fill(); };
+  wedge(R, "#d98a3d"); wedge(R * 0.985, "#eba654"); wedge(R * 0.87, "#d63a22"); ctx.fillStyle = "#ffcb52"; ctx.beginPath(); ctx.moveTo(0, -4); const a0 = -Math.PI / 2 - h + 0.014, a1 = -Math.PI / 2 + h - 0.014; for (let i = 0; i <= 14; i++) { const a = mix(a0, a1, i / 14), r = R * (0.835 + 0.018 * Math.sin(i * 1.9 + n * 2)); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.fill();
+  const P = (r, a, f) => { ctx.save(); ctx.rotate(a * h); ctx.translate(0, -R * r); f(); ctx.restore(); }, pep = (s) => () => { dot(ctx, 2, 4, s, "rgba(150,60,10,.35)"); dot(ctx, 0, 0, s, "#c9291f"); dot(ctx, -1, -1, s * 0.8, "#e2453a"); dot(ctx, s * 0.25, s * 0.2, s * 0.13, "#c9291f"); dot(ctx, -s * 0.3, s * 0.1, s * 0.13, "#c9291f"); }, olive = () => { dot(ctx, 0, 0, R * 0.032, "#2b2a3d"); dot(ctx, 0, 0, R * 0.014, "#ffcb52"); }, basil = () => { ctx.rotate(0.8 + n); ctx.fillStyle = "#2f9a52"; ctx.beginPath(); ctx.ellipse(0, 0, R * 0.06, R * 0.028, 0, 0, 7); ctx.fill(); line(ctx, [[-R * 0.045, 0], [R * 0.045, 0]], "#1f7a3e", 2.5); };
+  P(0.68, n % 2 ? 0.25 : -0.25, pep(R * 0.085)); P(n % 2 ? 0.44 : 0.5, n % 2 ? -0.05 : 0.1, n % 3 ? pep(R * 0.062) : basil); P(0.77, n % 2 ? -0.62 : 0.62, olive); P(0.57, n % 2 ? -0.55 : 0.55, n % 2 ? olive : basil);
+};
+/** An arm that comes from outside and holds the crust of slice n. */
+const arm = (ctx, R, n) => { const s = SKIN[n % 5], c = SLEEVE[(n * 2) % 5], y = -R * 1.02; line(ctx, [[0, y - 210], [0, y - 1500]], "rgba(60,0,0,.18)", 150, { cap: "butt" }); line(ctx, [[0, y - 200], [0, y - 1500]], c, 138, { cap: "butt" }); box(ctx, -76, y - 226, 152, 44, 12, c === "#fff3dd" ? "#ffc22e" : "#fff3dd"); line(ctx, [[0, y - 190], [0, y - 84]], s, 88); for (const [a, b, l] of [[-33, 20, 30], [-11, 34, 30], [12, 34, 30], [34, 22, 28]]) line(ctx, [[a, y - 80], [a * 0.9, y + b]], s, l - 4); line(ctx, [[46, y - 110], [70, y - 50], [50, y - 6]], s, 28); };
+export default story({
+  line: "It's pizza o'clock.", ink: "#fff3dd", glowing: false, bpm: 120, poster: 2.9,
+  music: (m, s) => { tune(m, { mood: "play", key: 50 }); m.every(0, m.beats, 1, (b, i) => m.click(b, i % 2 ? 0.5 : 0.8)); for (let i = 0; i < 11; i++) m.pop(s(1 + i * 0.28), 0.6, 60 + i * 2); m.bell(s(4.2), 86, 1); },
+  scene: ({ W, H, tall }) => (ctx, t) => {
+    const cx = W / 2, cy = tall ? 920 : 612, zoom = mix(mix(1.16, 1.34, ease.inOut(span(t, 1, 2.6))), 1, ease.inOut(span(t, 3.2, 4.1))), R = (tall ? 390 : 306) * zoom, c = 150;
+    ctx.fillStyle = "#d92f26"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "rgba(255,255,255,.07)"; for (let i = -1; i < W / c; i += 2) ctx.fillRect(i * c + (W % c) / 2, 0, c, H); for (let i = 0; i < H / c; i += 2) ctx.fillRect(0, i * c, W, c);
+    dot(ctx, cx + 10, cy + 22, R * 1.2, "rgba(90,0,10,.35)"); dot(ctx, cx, cy, R * 1.2, "#fff3dd"); dot(ctx, cx, cy, R * 1.06, "#f7e2c0"); ctx.strokeStyle = "#ead0a6"; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, R * 0.72, 0, 7); ctx.stroke();
+    for (let i = 0; i < N; i++) { const a = i * A - Math.PI / 2; line(ctx, [[cx + Math.cos(a) * R * 1.1, cy + Math.sin(a) * R * 1.1], [cx + Math.cos(a) * R * (i % 3 ? 1.135 : 1.16), cy + Math.sin(a) * R * (i % 3 ? 1.135 : 1.16)]], "#c2271f", i % 3 ? 8 : 14); } for (let i = 0; i < 22; i++) { const a = rand(i) * 6.28, r = R * (0.15 + rand(i * 3) * 0.75); dot(ctx, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 3 + rand(i * 5) * 5, "#d9a45c"); }
+    // The clock runs: 11 hours in 3 seconds, and every hour takes its slice with it.
+    const hour = mix(0, 11, span(t, 0.95, 4.05) ** 0.9), draws = [];
+    for (let n = 0; n < N; n++) { const q = ease.in(span(hour, n + 0.15, Math.min(n + 2.1, 11)) ** 0.62); if (q >= 1 && n < 11) continue; const a = (n + 0.5) * A, out = n < 11 ? q * (Math.hypot(W, H) * 0.62) + (q > 0 ? R * 0.05 : 0) : Math.sin(t * 5) * 3; const f = () => { ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); if (q > 0 && q < 0.3) for (const [x, l] of [[-0.14, 0.7], [0.02, 0.62], [0.13, 0.74]]) line(ctx, [[x * R, -R * l * 0.55], [x * R * 0.7, -R * l * 0.55 - out - 20]], "#ffdc82", 9 * (1 - q * 2.6)); ctx.translate(0, -out); ctx.save(); ctx.translate(6, 12); ctx.globalAlpha = 0.2; ctx.fillStyle = "#5a1a00"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R, -Math.PI / 2 - A / 2, -Math.PI / 2 + A / 2); ctx.fill(); ctx.restore(); slice(ctx, R, n); if (n < 11 && hour > n - 1.2) { ctx.translate(0, -(1 - ease.out(span(hour, n - 1.2, n + 0.1))) * 900); arm(ctx, R, n); } ctx.restore(); }; q > 0 || hour > n - 1.2 ? draws.push(f) : f(); } draws.reverse().forEach((f) => f());
+    const want = ease.out(span(t, 4, 4.6)); if (want > 0) for (const [a, n] of [[1.75, 3], [-1.75, 1]]) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(a); ctx.translate(0, -R * (tall ? 0.02 : 0.24) - (1 - want) * 900 + Math.sin(t * 7 + n) * 6); arm(ctx, R, n); ctx.restore(); }
+    // The hands of the clock: a fork for the minutes, a knife for the hours.
+    const hand = (a, f) => { for (const d of [1, 0]) { ctx.save(); ctx.translate(cx + d * 5, cy + d * 12); ctx.rotate(a); f(d ? "rgba(70,10,0,.28)" : null); ctx.restore(); } }, s = R / 340; hand(hour * A, (c0) => { const m = c0 ?? "#eef3fb"; ctx.scale(s, s); box(ctx, -15, -40, 30, 100, 14, c0 ?? "#22305e"); ctx.fillStyle = m; ctx.beginPath(); ctx.moveTo(-15, -40); ctx.lineTo(-15, -190); ctx.quadraticCurveTo(-12, -232, 17, -240); ctx.lineTo(17, -40); ctx.fill(); });
+    hand(hour * Math.PI * 2, (c0) => { const m = c0 ?? "#ffffff"; ctx.scale(s, s); box(ctx, -9, -210, 18, 270, 9, m); box(ctx, -28, -236, 56, 42, [0, 0, 24, 24], m); for (const x of [-28, -10.5, 7, 18]) box(ctx, x === 18 ? 18 : x, -306, 10, 80, 5, m); }); dot(ctx, cx, cy, 24 * s, "#22305e"); dot(ctx, cx, cy, 9 * s, "#ffc22e");
+  },
+});
