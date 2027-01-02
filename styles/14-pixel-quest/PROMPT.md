@@ -11,6 +11,7 @@ A tiny old video game where the customer is the hero.
 | | |
 |---|---|
 | Category | SaaS & apps |
+| Length | 12 seconds |
 | Good for | apps, developer tools, courses, games, launches, team products |
 | Skip it for | luxury, food, health, older audiences who never played |
 | The sample | Killitz Media, this project |

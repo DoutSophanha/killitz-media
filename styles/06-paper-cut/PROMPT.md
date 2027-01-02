@@ -11,6 +11,7 @@ A small world of cut paper, with real shadows between the layers.
 | | |
 |---|---|
 | Category | Food & drink |
+| Length | 12 seconds |
 | Good for | food, tea, books, children, travel, charities |
 | Skip it for | fast tech, sport |
 | The sample | Fern, a made-up tea |

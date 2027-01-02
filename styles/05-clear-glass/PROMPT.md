@@ -11,6 +11,7 @@ Light bends through the product, and the words live behind it.
 | | |
 |---|---|
 | Category | Beauty & shopping |
+| Length | 12 seconds |
 | Good for | perfume, drinks, skincare, calm apps, anything clear or fresh |
 | Skip it for | loud sales, busy products |
 | The sample | Vell, a made-up perfume |

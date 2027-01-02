@@ -11,6 +11,7 @@ A small handmade world with soft light and fingerprints.
 | | |
 |---|---|
 | Category | Finance, Home & services |
+| Length | 12 seconds |
 | Good for | insurance, banks, health, families, anything that sounds boring or scary |
 | Skip it for | luxury, sport |
 | The sample | Nook, made-up home insurance |

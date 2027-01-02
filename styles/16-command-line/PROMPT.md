@@ -11,6 +11,7 @@ Someone types one command, and letters build everything else.
 | | |
 |---|---|
 | Category | SaaS & apps |
+| Length | 12 seconds |
 | Good for | developer tools, hosting, APIs, AI for coding, security |
 | Skip it for | products for people who are afraid of computers |
 | The sample | Ploy, a made-up tool that puts code online |

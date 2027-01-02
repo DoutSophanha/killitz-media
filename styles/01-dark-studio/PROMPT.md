@@ -11,6 +11,7 @@ Solid, glossy things in a dark room, with one colored light.
 | | |
 |---|---|
 | Category | SaaS & apps |
+| Length | 12 seconds |
 | Good for | apps, developer tools, tech products, launches |
 | Skip it for | food, children, health |
 | The sample | Killitz, a real product by the makers of this project |
