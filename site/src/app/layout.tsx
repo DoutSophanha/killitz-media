@@ -11,7 +11,7 @@ const mono = localFont({ src: "./fonts/GeistMono.woff2", variable: "--font-geist
 
 export const metadata: Metadata = {
   title: { default: "Killitz Media: ad prompts you can copy", template: "%s · Killitz Media" },
-  description: "Fifteen ad styles with a clear prompt and a real sample video. Copy one, paste it into your AI coding tool, and get a commercial. Free and open source.",
+  description: "Twenty-five ad styles with a clear prompt and a real sample video. Copy one, paste it into your AI coding tool, and get a commercial. Free and open source.",
 }
 
 const PHONE_START = `if (location.pathname === "/" && !location.hash && !location.search && matchMedia("(max-width: 39.99rem)").matches) location.replace("/feed/")`

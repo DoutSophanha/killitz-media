@@ -1,11 +1,11 @@
 ---
 name: killitz-media
-description: Make a short commercial for the user's product, drawn completely in code, in one of fifteen clean styles (dark studio, white studio, big type, swiss grid, clear glass, paper cut, soft clay, one line, close-up, dot field, one window, three inks, comic strip, pixel quest, shadow theatre). Use it when someone asks for an ad, a commercial, a launch video, a promo, a teaser or a product video.
+description: Make a short commercial for the user's product, drawn completely in code, in one of twenty-five clean styles (dark studio, white studio, big type, swiss grid, clear glass, paper cut, soft clay, one line, close-up, dot field, one window, three inks, comic strip, pixel quest, shadow theatre, and ten for software: command line, bento grid, chat story, flow wires, old desktop, tiny city, chart ride, split screen, falling blocks, prompt bar). Use it when someone asks for an ad, a commercial, a launch video, a promo, a teaser or a product video.
 ---
 
 # Killitz Media
 
-Fifteen ad styles. Each one has a full prompt in `styles/<style>/PROMPT.md` and a finished example next to it.
+Twenty-five ad styles. Each one has a full prompt in `styles/<style>/PROMPT.md` and a finished example next to it.
 
 ## 1. Learn the product
 
@@ -34,6 +34,16 @@ If the user named a style, use it. Otherwise choose one, say why in one sentence
 | `13-comic-strip` | Snacks, games, jokes, young people |
 | `14-pixel-quest` | Apps, developer tools, courses, launches |
 | `15-shadow-theatre` | Travel, hotels, culture, stories from a place |
+| `16-command-line` | Developer tools, hosting, APIs |
+| `17-bento-grid` | SaaS with many features, "what's new" videos |
+| `18-chat-story` | Support, AI helpers, booking, shops |
+| `19-flow-wires` | Automation, integrations, payments |
+| `20-old-desktop` | Office apps, "all in one" tools |
+| `21-tiny-city` | Platforms, shop systems, banks |
+| `22-chart-ride` | Analytics, sales, finance |
+| `23-split-screen` | Anything that saves time |
+| `24-falling-blocks` | Calendars, planning, storage |
+| `25-prompt-bar` | AI products, search, assistants |
 
 ## 3. Follow the prompt
 

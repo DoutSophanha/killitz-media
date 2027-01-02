@@ -20,6 +20,16 @@ Famous ads teach technique. We took one lesson from each and made something new 
 | Comic Strip | Snickers "You're Not You When You're Hungry", 2010 | Show the problem as a different person. The product brings the real one back | [PR Newswire](https://prnewswire.com/news-releases/snickersr-kicks-off-new-advertising-campaign-at-super-bowl-xliv-82931857.html) |
 | Pixel Quest | Coca-Cola "Video Game", 2006 | Put a tough hero in a game, and let them be kind | [Ad Age](https://adage.com/super-bowl/super-bowl-commercial-archive/2007/coca-cola-video-game/), [SHOOT](https://shootonline.com/article/top-spot-week-coca-colas-video-game) |
 | Shadow Theatre | Lotte Reiniger "The Secret of the Marquise" for Nivea, 1922 | Cut paper and one lamp are enough for a whole world | [Criterion Channel](https://criterionchannel.com/the-secret-of-the-marquise), [Wikipedia](https://en.wikipedia.org/wiki/Lotte_Reiniger) |
+| Command Line | "Star Wars Asciimation" by Simon Jansen, 1997 | Typed letters alone can tell a whole film | [Asciimation](https://www.asciimation.co.nz/) |
+| Bento Grid | Buffer, ten new features, 2026 | Many features fit into one short video when each gets its own moment | [X](https://x.com/buffer/status/2095842648095597006) |
+| Chat Story | Our own earlier menu ad | Big chat bubbles tell a story without a voice | Our own work |
+| Flow Wires | ComfyUI, Comfy API, 2026 | Blocks and wires show in one picture how the work moves | [X](https://x.com/comfyui/status/2105349593290719540) |
+| Old Desktop | Wabi for Windows, 2026 | An old computer screen makes a new app feel friendly | [X](https://x.com/wabi/status/2117691360878993914) |
+| Tiny City | Our own earlier 3D map ad | A small model of a place explains a big system | Our own work |
+| Chart Ride | The game "Line Rider", 2006 | One drawn line is enough for a whole adventure | [Wikipedia](https://en.wikipedia.org/wiki/Line_Rider) |
+| Split Screen | Our own earlier before-and-after ad | Put both days next to each other, and nobody has to explain | Our own work |
+| Falling Blocks | Our own earlier game ads | Turn a small daily problem into a game everybody understands | Our own work |
+| Prompt Bar | WHOOP "Stop hunting through dashboards", 2026 | Name the boring thing people can stop doing | [X](https://x.com/whoop/status/2085063284927971357) |
 
 ## Two newer story ads
 
@@ -126,6 +136,37 @@ One lesson from each, and the style here that fits that lesson best. Learn the i
 | ["This Is Your Brain on Drugs"](https://en.wikipedia.org/wiki/This_Is_Your_Brain_on_Drugs) | 1987 | One egg, one pan, one sentence | [White Studio](styles/02-white-studio/PROMPT.md) |
 | [Rainforest Alliance "Follow the Frog"](https://laughingsquid.com/follow-the-frog-clever-video-promotes-rainforest-alliance-products/) | 2012 | Joke about doing too much, then ask for one tiny thing | [Paper Cut](styles/06-paper-cut/PROMPT.md) |
 | [Save the Children "Most Shocking Second a Day"](https://en.wikipedia.org/wiki/If_London_Were_Syria) | 2014 | One second a day shows a whole year, and brings a far problem home | [Close-Up](styles/09-close-up/PROMPT.md) |
+
+## SaaS launch videos on X
+
+Real launch posts from 2026, good to watch before you write your own. Found through [posts.design](https://posts.design). **We saw their cover pictures and titles, not the whole videos**, so the second column only says what the post is about. Learn from them, don't copy them.
+
+| Post | What it is about | A style here that fits |
+|---|---|---|
+| [Claude, dashboards and motion](https://x.com/claudeai/status/2108271552991252810) | Dashboards that move | [Bento Grid](styles/17-bento-grid/PROMPT.md) |
+| [Supabase with Stripe, data pipeline](https://x.com/supabase/status/2110815570580889896) | Two products, one pipe | [Flow Wires](styles/19-flow-wires/PROMPT.md) |
+| [Cursor SDK](https://x.com/cursor_ai/status/2057913121558413770) | A tool for developers | [Command Line](styles/16-command-line/PROMPT.md) |
+| [Shopify UCP](https://x.com/ShopifyDevs/status/2056406304046866586) | A tool for developers | [Command Line](styles/16-command-line/PROMPT.md) |
+| [CloudX](https://x.com/cloudx/status/2107819037627469983) | A new platform | [Tiny City](styles/21-tiny-city/PROMPT.md) |
+| [Roman Tesliuk, feature cards](https://x.com/romatesla/status/2122316404066242649) | One card for each feature | [Bento Grid](styles/17-bento-grid/PROMPT.md) |
+| [Buffer, ten features](https://x.com/buffer/status/2095842648095597006) | Ten new things in one post | [Bento Grid](styles/17-bento-grid/PROMPT.md) |
+| [Mercury Books](https://x.com/immad/status/2100256806413140181) | Bookkeeping | [Split Screen](styles/23-split-screen/PROMPT.md) |
+| [Laso Finance](https://x.com/lasofinance/status/2095999019940036827) | Money in an app | [Chart Ride](styles/22-chart-ride/PROMPT.md) |
+| [WHOOP](https://x.com/whoop/status/2085063284927971357) | Say what people can stop doing | [Prompt Bar](styles/25-prompt-bar/PROMPT.md) |
+| [Agu Seguí, retro windows](https://x.com/agusegui/status/2106459249773547798) | Old computer windows | [Old Desktop](styles/20-old-desktop/PROMPT.md) |
+| [Wabi for Windows](https://x.com/wabi/status/2117691360878993914) | An old desktop | [Old Desktop](styles/20-old-desktop/PROMPT.md) |
+| [Claude desktop apps](https://x.com/claudedevs/status/2125315491522650299) | An app on the desktop | [Old Desktop](styles/20-old-desktop/PROMPT.md) |
+| [Replit on the desktop](https://x.com/replit/status/2107896848044437766) | An app on the desktop | [Old Desktop](styles/20-old-desktop/PROMPT.md) |
+| [Droppy](https://x.com/droppyformac/status/2106454137042805042) | One small Mac tool | [Close-Up](styles/09-close-up/PROMPT.md) |
+| [Vovy](https://x.com/vovy_ai/status/2034314533477474422) | An AI helper | [Chat Story](styles/18-chat-story/PROMPT.md) |
+| [Grok Bot](https://x.com/spacexsi/status/2120584928983441826) | A helper you write to | [Chat Story](styles/18-chat-story/PROMPT.md) |
+| [Google Labs](https://x.com/googlelabs/status/2128554301614420249) | An AI experiment | [Prompt Bar](styles/25-prompt-bar/PROMPT.md) |
+| [Ava Studio](https://x.com/avastudio_/status/2122736603194094052) | An AI studio | [Prompt Bar](styles/25-prompt-bar/PROMPT.md) |
+| [Wabi 2.0](https://x.com/wabi/status/2104721766690222087) | A new version | [Big Type](styles/03-big-type/PROMPT.md) |
+| [Square, inside out](https://x.com/square/status/2021272779476386196) | The inside of a product | [Dark Studio](styles/01-dark-studio/PROMPT.md) |
+| [Benji Taylor, Stageshow](https://x.com/benjitaylor/status/2116593247854453244) | Interface parts made for a video | [Close-Up](styles/09-close-up/PROMPT.md) |
+
+Two good articles with more examples: [types of feature release videos](https://advids.co/blog/saas-feature-release-video-styles) and [SaaS video examples](https://www.superside.com/blog/saas-video-examples).
 
 ## More open prompt collections
 

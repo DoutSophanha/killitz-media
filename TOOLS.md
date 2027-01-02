@@ -21,6 +21,17 @@ Killitz Media itself uses only [three.js](https://github.com/mrdoob/three.js), [
 | [claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) | Teaches Claude to use Remotion | MIT |
 | [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | Plans, makes and edits whole videos with AI agents | AGPL-3.0 |
 | [VideoAgent](https://github.com/HKUDS/VideoAgent) | Understands, edits and remakes videos | MIT |
+| [motion-skills](https://github.com/iart-ai/motion-skills) | 56 skills that teach an AI to make motion graphics | MIT |
+| [motion-graphics-skills](https://github.com/charlie947/motion-graphics-skills) | 15 Claude Code skills for launch videos made of code | MIT |
+| [product-launch-motion](https://github.com/AbubakrChan/product-launch-motion) | A skill for product launch videos with one shape that never cuts | MIT |
+| [launchpad](https://github.com/trycua/launchpad) | Launch videos with Remotion, several in one project | MIT |
+| [html-video](https://github.com/nexu-io/html-video) | Turns HTML, CSS and data into MP4, for coding agents | Apache-2.0 |
+| [remotion-cinematic](https://github.com/codeverbojan/remotion-cinematic) | Product demos from screenshots and recordings, in wide and tall | MIT |
+| [remotion-ui](https://github.com/riaz37/remotion-ui) | Ready movement parts for Remotion | MIT |
+| [clippkit](https://github.com/reactvideoeditor/clippkit) | Video parts to copy and change, for Remotion | MIT |
+| [montage](https://github.com/simplexlabs/montage) | Motion videos made by agents, with Remotion | MIT |
+| [SwiftClip](https://github.com/zz41354899/SwiftClip) | Remotion templates that start with a storyboard | MIT |
+| [motion-canvas](https://github.com/motion-canvas/motion-canvas) | Explain ideas with animations written in code | MIT |
 | [Manim](https://github.com/3b1b/manim) | Animations that explain math | MIT |
 | [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | Makes a short video from a topic | MIT |
 
@@ -41,6 +52,10 @@ Killitz Media itself uses only [three.js](https://github.com/mrdoob/three.js), [
 | [Motion](https://github.com/motiondivision/motion) | Springs and gestures for React and JavaScript | MIT |
 | [three.js](https://github.com/mrdoob/three.js) | 3D in the browser | MIT |
 | [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | three.js for React | MIT |
+| [theatre](https://github.com/theatre-js/theatre) | A timeline for animations on a website | Apache-2.0 |
+| [lottie-web](https://github.com/airbnb/lottie-web) | Plays After Effects animations on websites and in apps | MIT |
+| [scenejs](https://github.com/daybrush/scenejs) | Animations with a timeline, in JavaScript and CSS | MIT |
+| [magicui](https://github.com/magicuidesign/magicui) | Animated parts for websites, to copy and change | MIT |
 | [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | Lets an AI work in Blender | GPL-3.0 |
 
 ## Edit and clean up
