@@ -1,11 +1,13 @@
 ---
 name: killitz-media
-description: Make a short commercial for the user's product, drawn completely in code, in one of twenty-five clean styles (dark studio, white studio, big type, swiss grid, clear glass, paper cut, soft clay, one line, close-up, dot field, one window, three inks, comic strip, pixel quest, shadow theatre, and ten for software: command line, bento grid, chat story, flow wires, old desktop, tiny city, chart ride, split screen, falling blocks, prompt bar). Use it when someone asks for an ad, a commercial, a launch video, a promo, a teaser or a product video.
+description: Make a short commercial for the user's product, drawn completely in code, in one of thirty-three clean styles (dark studio, white studio, big type, swiss grid, clear glass, paper cut, soft clay, one line, close-up, dot field, one window, three inks, comic strip, pixel quest, shadow theatre, and ten for software: command line, bento grid, chat story, flow wires, old desktop, tiny city, chart ride, split screen, falling blocks, prompt bar; and eight that tell a story: paper collage, light box, pop-up book, paper fold, 3D people, big crowd, flip book, watercolor). Use it when someone asks for an ad, a commercial, a launch video, a promo, a teaser or a product video.
 ---
 
 # Killitz Media
 
-Twenty-five ad styles. Each one has a full prompt in `styles/<style>/PROMPT.md` and a finished example next to it.
+Thirty-three ad styles. Each one has a full prompt in `styles/<style>/PROMPT.md` and a finished example next to it.
+
+**Some prompts are locked.** Their `PROMPT.md` says so. When `FULL-PROMPT.md` is in the same folder, read that one. When it isn't, show the user the three steps in `PROMPT.md` and let them paste the profile link themselves, or offer a style that is open. `kit/open.json` has the list of open ones.
 
 ## 1. Learn the product
 
@@ -44,10 +46,22 @@ If the user named a style, use it. Otherwise choose one, say why in one sentence
 | `23-split-screen` | Anything that saves time |
 | `24-falling-blocks` | Calendars, planning, storage |
 | `25-prompt-bar` | AI products, search, assistants |
+| `26-paper-collage` | Fashion, second-hand, music, museums |
+| `27-light-box` | Bedtime, books, hotels, holiday ads |
+| `28-pop-up-book` | Small businesses, banks, schools, anniversaries |
+| `29-paper-fold` | Delivery, messages, travel |
+| `30-3d-people` | Apps and services that change a person's day |
+| `31-big-crowd` | Communities, crowdfunding, events |
+| `32-flip-book` | Fitness, habits, schools, small beginnings |
+| `33-watercolor` | Restaurants, tea, hotels, nature |
+
+**For a story instead of a product ad,** look in `stories/README.md`: short prompts built on famous film tricks, ads, documentaries, true stories and social trends. Use prompt 3 in the `PROMPT.md` of a story, and the kit file `kit/story.js`.
+
+**To edit clips that a person already has,** use prompt 4 of a documentary style, for example `stories/dark-case-file/PROMPT.md`.
 
 ## 3. Follow the prompt
 
-Read only the `PROMPT.md` of that style, and follow it from part 1 to part 10. It tells you when to stop and ask.
+Read only the `PROMPT.md` of that style, or its `FULL-PROMPT.md` if it is locked, and follow it from part 1 to part 10. It tells you when to stop and ask.
 
 Look at `film.js` in the same folder when you need to see how something is done. The helpers it uses are in `kit/`. You may reuse this code. **Don't reuse the sample's brand, words or story.**
 

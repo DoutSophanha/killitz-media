@@ -1,6 +1,6 @@
 # Tools for making ads
 
-Open source and free tools that go well with these prompts. Licenses were checked on GitHub on 1 January 2027. Check again before you build a business on one.
+Open source and free tools that go well with these prompts. Licenses were checked on GitHub on 1 and 2 January 2027. Check again before you build a business on one.
 
 **Two things to know**
 
@@ -57,6 +57,39 @@ Killitz Media itself uses only [three.js](https://github.com/mrdoob/three.js), [
 | [scenejs](https://github.com/daybrush/scenejs) | Animations with a timeline, in JavaScript and CSS | MIT |
 | [magicui](https://github.com/magicuidesign/magicui) | Animated parts for websites, to copy and change | MIT |
 | [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | Lets an AI work in Blender | GPL-3.0 |
+
+## Story films: paper, drawings and 3D people
+
+| Tool | What it does | License |
+|---|---|---|
+| [Rough.js](https://github.com/rough-stuff/rough) | Draws shapes that look sketched by hand | MIT |
+| [perfect-freehand](https://github.com/steveruizok/perfect-freehand) | Lines that get thick and thin like a real pen | MIT |
+| [Eagle Animation](https://github.com/brick-a-brack/eagle-animation) | Stop motion with your own camera and real paper | GPL-3.0 |
+| [stop-motion](https://github.com/szager/stop-motion) | A very simple stop motion app for the browser | 0BSD |
+| [three-vrm](https://github.com/pixiv/three-vrm) | Brings finished 3D people (VRM files) into three.js | MIT |
+| [CharacterStudio](https://github.com/M3-org/CharacterStudio) | Make your own 3D person in the browser | MIT |
+| [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | Four small 3D characters that can already move | CC0, free for everything |
+| [AIComicBuilder](https://github.com/LingyiChen-AI/AIComicBuilder) | Turns a script into an animated comic with AI | Apache-2.0 |
+
+A 3D person from the internet often has its own license. Read it before you put the person in an ad.
+
+## Block games, such as Roblox
+
+These help an AI to build a game. A short film of your own game is also a good ad. Roblox is a brand, so read its rules before you use its name or its look in an ad.
+
+| Tool | What it does | License |
+|---|---|---|
+| [roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin) | The official way to connect Claude or Codex to Roblox Studio. Start with this one | MIT |
+| [Stud-UI-Clean](https://github.com/TemporaryLooker22/Stud-UI-Clean-Roblox) | Chunky 3D menus, shops and buttons that bounce | MIT |
+| [roblox-skills](https://github.com/AshExplained/roblox-skills) | Skills from the first idea to the running game: play, economy, safety, tests | MIT |
+| [animate-roblox-characters](https://github.com/dillydog580/animate-roblox-characters) | Moves for R6 and R15 characters, made in Blender | MIT, one part GPL-3.0 |
+| [roblox-ai](https://github.com/isaiahagi/roblox-ai) | A library of real games, to study menus and art styles. Look, don't copy: the art belongs to its makers | MIT for the code only |
+| [Roqer](https://github.com/S4US/Roqer) | An AI agent that builds and plays a game in Roblox Studio. For Windows and Linux | AGPL-3.0 |
+| [roblox-ai-skills](https://github.com/SyphoDev-yt/roblox-ai-skills) | 18 skills: ideas, code, maps, 3D, sound, short films in the game, numbers | Its own license, free to use |
+| [WEPPY](https://github.com/hope1026/weppy-roblox-mcp) | Lets an AI change land, light, code and sound in Roblox Studio | Its own license, basic part free |
+| [roblox-game-skill](https://github.com/brockmartin/roblox-game-skill) | A skill with plans for common kinds of games | No license shown, so ask first |
+
+**Before you start:** these tools can change your game while it is open, so save a copy. Some are installed with a script from the internet, and WEPPY sends usage numbers unless you turn that off. Read the script first, and never give a tool your password or login cookie.
 
 ## Edit and clean up
 

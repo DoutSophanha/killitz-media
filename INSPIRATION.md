@@ -30,6 +30,85 @@ Famous ads teach technique. We took one lesson from each and made something new 
 | Split Screen | Our own earlier before-and-after ad | Put both days next to each other, and nobody has to explain | Our own work |
 | Falling Blocks | Our own earlier game ads | Turn a small daily problem into a game everybody understands | Our own work |
 | Prompt Bar | WHOOP "Stop hunting through dashboards", 2026 | Name the boring thing people can stop doing | [X](https://x.com/whoop/status/2085063284927971357) |
+| Paper Collage | The handmade ads of 2026 | Real paper feels like somebody cared | [Marketing Brew](https://www.marketingbrew.com/stories/why-2026-was-the-year-of-the-handmade-ad), [Creative Bloq](https://creativebloq.com/news/2026s-best-christmas-adverts-all-have-something-in-common) |
+| Light Box | Wake Forest University "The Paper Journey", 2026 | Deep layers of paper become a place you can walk through | [Ads of the World](https://www.adsoftheworld.com/campaigns/the-paper-journey) |
+| Light Box | Curtin University paper film, 2014 | Light and shadow do more than detail | [Creative Bloq](https://www.creativebloq.com/advertising/stunning-stop-motion-paper-art-animation-top-class-91412917) |
+| Pop-Up Book | M&S Christmas in chapters, 2025 | A story in chapters makes people wait for the next one | [Think with Google](https://business.google.com/uk/think/search-and-video/youtube-christmas-ads-leaderboard-2025-uk-strategies) |
+| Paper Fold | Honda "Paper", 2015 | One piece of paper can carry a long story without a stop | [Motionographer](https://motionographer.com/2015/09/20/pes-creates-paper-a-stop-motion-masterpiece-for-honda) |
+| 3D People | Intermarché "The Unloved", 2025 | Give a 3D character one real problem | [Maxon](https://www.maxon.net/en/article/behind-the-scenes-of-illogic-studios-viral-christmas-ad-case-study), [80 Level](https://80.lv/articles/this-adorable-3d-animated-supermarket-christmas-ad-is-melting-hearts-everywhere) |
+| Big Crowd | Gap "Better in Denim", 2025 | Many people who move together are hard to look away from | [Wikipedia](https://en.wikipedia.org/wiki/Better_in_Denim) |
+| Flip Book | Canva "Wild Design", 2026 | A wobbly line by a real hand can say more than perfect polish | [Creative Bloq](https://www.creativebloq.com/art/animation/canva-uses-handcrafted-animation-to-challenge-polished-design-culture) |
+| Watercolor | Marrybrown "Crafted for Love", 2026 | A small kind act in a family says more than a plate of food | [Marketing-Interactive](https://www.marketing-interactive.com/marrybrown-turns-to-paper-cutting-to-honour-heritage-in-cny-film) |
+
+## Trending and story ads on social media
+
+Found on 1 and 2 January 2027. **The results come from the brand or the platform itself.** Nobody else checked them, so read them as a hint, not as proof. Where there is no number, we found none.
+
+### Ads with a result
+
+| Ad | Where | What works in it | Result they report | Try it in |
+|---|---|---|---|---|
+| [Pingo Doce, a cat in a "mini drama"](https://ads.tiktok.com/business/en-US/inspiration/pingo-doce-tiktok) | TikTok | A story in episodes, with one character who comes back | 5.33 million views for the first episode, 162% more engagement | [3D People](styles/30-3d-people/PROMPT.md) |
+| [Strava "Proof of Life"](https://ads.tiktok.com/business/en-US/inspiration/strava) | TikTok, 2026 | Show the life around the app, not the app | 85% more downloads | [Flip Book](styles/32-flip-book/PROMPT.md) |
+| [Milk Makeup, jelly tint](https://ads.tiktok.com/business/en-US/inspiration/milk-makeup-tiktok-shop) | TikTok Shop | A texture that is strange enough to stop and watch | $119,000 in sales | [White Studio](styles/02-white-studio/PROMPT.md) |
+| [Au Vodka](https://ads.tiktok.com/business/en-US/inspiration/au-vodka-full-funnel-strategy) | TikTok | First make people curious, then sell to the ones who watched | 224% more conversions | [Big Type](styles/03-big-type/PROMPT.md) |
+| [Duolingo "Cult Mass"](https://ads.tiktok.com/business/en-US/inspiration/ad-awards-duolingo-case-study) | TikTok | A mascot that is allowed to be strange | 12.63% engagement | [Comic Strip](styles/13-comic-strip/PROMPT.md) |
+| [KFC, an anime for a burger](https://ads.tiktok.com/business/en-US/inspiration/ad-awards-KFC-case-study) | TikTok | Use a style the audience already loves, and take it seriously | 65 million impressions | [Pixel Quest](styles/14-pixel-quest/PROMPT.md) |
+| [Gap "Better in Denim"](https://en.wikipedia.org/wiki/Better_in_Denim) | TikTok, Instagram, 2025 | One dance, one color, a whole group | 500 million views | [Big Crowd](styles/31-big-crowd/PROMPT.md) |
+
+### Story ads that look handmade
+
+| Ad | Year | The lesson | Try it in |
+|---|---|---|---|
+| [Marrybrown "Crafted for Love"](https://www.instagram.com/reel/DTyzRLVgZ6f/) | 2026 | A grandmother's paper cutting brings a family back together | [Paper Collage](styles/26-paper-collage/PROMPT.md) |
+| [Kodansha "Light Hole"](https://www.selfstorming.com/tools/libraries/campaigns/light-hole) | 2026 | A girl walks into a city made of real comic pages | [Paper Collage](styles/26-paper-collage/PROMPT.md) |
+| [Wake Forest "The Paper Journey"](https://www.adsoftheworld.com/campaigns/the-paper-journey) | 2026 | About 3,000 pieces of paper, one path | [Light Box](styles/27-light-box/PROMPT.md) |
+| [Staatsloterij "Give each other some luck"](https://www.creativeboom.com/inspiration/why-tbwas-bet-on-stop-motion-made-perfect-sense-for-its-dutch-lottery-ad/) | 2026 | Small models make a big wish feel close | [Soft Clay](styles/07-soft-clay/PROMPT.md) |
+| [Canva "Wild Design"](https://www.creativebloq.com/art/animation/canva-uses-handcrafted-animation-to-challenge-polished-design-culture) | 2026 | A pigeon made by hand, for a design app | [Flip Book](styles/32-flip-book/PROMPT.md) |
+| [Intermarché "The Unloved"](https://80.lv/articles/this-adorable-3d-animated-supermarket-christmas-ad-is-melting-hearts-everywhere) | 2025 | A wolf learns to cook so that he can come to dinner | [3D People](styles/30-3d-people/PROMPT.md) |
+
+### Much watched on YouTube
+
+Super Bowl ads from February 2026, from [YouTube's own list](https://blog.google/intl/en-ca/company-news/outreach-initiatives/from-mrbeast-to-meal-diamond-the-ads-that-defined-super-bowl-lx-on-youtube/).
+
+| Ad | Look at it for | Try it in |
+|---|---|---|
+| [Google "New Home"](https://www.youtube.com/watch?v=Z1yGy9fELtE) | A feature, told through one family | [Close-Up](styles/09-close-up/PROMPT.md) |
+| [Budweiser "American Icons"](https://www.youtube.com/watch?v=a_mh-v02-Tw) | A story about growing up that almost needs no words | [Watercolor](styles/33-watercolor/PROMPT.md) |
+| [Expedia "Going Places with Ken"](https://www.youtube.com/watch?v=VqB98tCClPQ) | A character everybody knows, in a new place | [3D People](styles/30-3d-people/PROMPT.md) |
+| [e.l.f. "MELISA"](https://www.youtube.com/watch?v=ClX4DldtGq0) | A small drama, like a TV show | [Pop-Up Book](styles/28-pop-up-book/PROMPT.md) |
+| [Hellmann's "Meal Diamond"](https://www.youtube.com/watch?v=GaejIbCmqEk) | One joke, played to the end | [Comic Strip](styles/13-comic-strip/PROMPT.md) |
+| [Base44](https://www.youtube.com/watch?v=kLdaIxDM-_Y) | How a software company talks to everybody | [Prompt Bar](styles/25-prompt-bar/PROMPT.md) |
+
+### What we took from them
+
+1. **Start in the middle.** The first picture already has the person and the problem. TikTok's own advice is to win people in the first seconds.
+2. **One person, one thing.** A coat, a letter, a fish. People remember a thing better than a list.
+3. **Write it on the screen.** Many people watch without sound.
+4. **Let somebody else notice.** "Guess who noticed" sells more than "we are the best".
+5. **Make the end into a next episode.** A character or an object that can come back gives you ten more ads.
+6. **Keep it short.** Our story samples are 15 seconds long.
+
+## Story videos made with AI
+
+What people watched on TikTok in 2026, according to blogs and companies that sell video tools. We did not check their numbers.
+
+| Trend | What it is | Our version |
+|---|---|---|
+| [Cat family stories](https://www.revid.ai/case-studies/tiktok-2026-year-in-review) | A small cat works hard for its family. The blog counts one cartoon cat as its most watched video | [small-cat-big-dream](stories/small-cat-big-dream/PROMPT.md) |
+| [Fruit dramas](https://en.wikipedia.org/wiki/Fruit_Love_Island) | Fruit with faces in a love story with many parts. TikTok removed episodes of one series | [fruit-drama](stories/fruit-drama/PROMPT.md) |
+| [Mini world rescue](https://www.mangidik.com/2026/07/mini-world-rescue-ai-videos.html) | Tiny people in trouble, and a giant hand that helps | [tiny-rescue](stories/tiny-rescue/PROMPT.md) |
+| [Night camera and stick figure "Day 1"](https://kenerateai.com/blogs/viral-ai-video-trends) | Animals on a trampoline at night. A stick figure that survives day by day | [night-camera](stories/night-camera/PROMPT.md), [day-one](stories/day-one/PROMPT.md) |
+| ["In this town"](https://tryclico.com/blog/tiktok-ai-video-trends) | A block town with one strange rule | [in-this-town](stories/in-this-town/PROMPT.md) |
+| [Miniatures and clay](https://crepal.ai/blog/aivideo/aivideo-ai-stop-motion-generator-trend/) | Tilt-shift worlds and stop-motion | [tiny-bakers](stories/tiny-bakers/PROMPT.md), [clay-becomes](stories/clay-becomes/PROMPT.md) |
+| [Block game towns](https://virlo.ai/trends/in-this-town-roblox-stories) | More stories about block towns with one odd rule, and [a look back at the year](https://tubefilter.com/2026/12/15/2026-roblox-recap-adult-players) | [town-of-one-shoe](stories/town-of-one-shoe/PROMPT.md), [jump-tower](stories/jump-tower/PROMPT.md) |
+| [Yourself as a toy brick figure](https://miraflow.ai/blog/ai-lego-minifigure-prompts-2026) | People turn themselves and their city into toy bricks | [brick-me](stories/brick-me/PROMPT.md), [brick-city-wakes](stories/brick-city-wakes/PROMPT.md) |
+| [Documentary look](https://www.opus.pro/blog/editing-aesthetics-dominating-short-form-2026) | Normal moments, cut like a serious streaming documentary | [dark-case-file](stories/dark-case-file/PROMPT.md), [screen-detective](stories/screen-detective/PROMPT.md) |
+| [Rhyming language lessons](https://viral-breakdown-kit.vercel.app/) | A cartoon teaches a few words with one silly rhyme. That page gives away a kit. We did not open it, and wrote our own rhymes, animals and drawings | [spanish-cat](stories/spanish-cat/PROMPT.md), [khmer-cat](stories/khmer-cat/PROMPT.md), [english-frog](stories/english-frog/PROMPT.md) |
+| [Short dark parables](https://skill.azurgrwth.com/) | A strange first line, a clever mistake, and a last picture that says it all. That page gives away a skill. We did not open it, and made our own | [town-that-paid-for-snakes](stories/town-that-paid-for-snakes/PROMPT.md) |
+| [2.5D true stories](https://2-5d-skill.pages.dev/) | Flat cartoon people in a 3D place tell a strange true story. That page uses the engine [historias-em-codigo](https://github.com/paullabs/historias-em-codigo). We used neither, and drew our own people and places | [runner-in-a-car](stories/runner-in-a-car/PROMPT.md), [tower-for-sale](stories/tower-for-sale/PROMPT.md) |
+
+The famous films and ads behind the other stories are linked on each page. See [all stories](stories/README.md).
 
 ## Two newer story ads
 
