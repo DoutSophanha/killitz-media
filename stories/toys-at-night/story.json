@@ -1,0 +1,64 @@
+{
+  "title": "What They Do When You Leave",
+  "group": "Animation",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "More fun than you think.",
+  "idea": "The light goes off, and the things on the shelf throw a party.",
+  "famous": {
+    "what": "Toy Story (1995)",
+    "url": "https://en.wikipedia.org/wiki/Toy_Story"
+  },
+  "learn": [
+    "Show a secret life that the owner never sees.",
+    "They freeze when somebody comes.",
+    "One is always a bit too late."
+  ],
+  "why": "We all believed this as children. The freeze is the joke.",
+  "good": "toys, shops, office tools, kitchens, apps with many helpers",
+  "fields": [
+    {
+      "slot": "TOYS",
+      "label": "Who wakes up",
+      "example": "a yellow duck, a brown bear and a green robot"
+    },
+    {
+      "slot": "SHELF",
+      "label": "Where they stand",
+      "example": "a wooden shelf in a blue room"
+    },
+    {
+      "slot": "PARTY",
+      "label": "What they do",
+      "example": "dance under colored lights"
+    },
+    {
+      "slot": "LATE",
+      "label": "Who is too late",
+      "example": "the bear still has one arm up"
+    }
+  ],
+  "look": "Clean 3D animation, soft plastic and felt, rounded shapes, bright colors.",
+  "camera": "Straight on, at the height of the shelf. It bounces a little with the music.",
+  "light": "Normal room light, then dark, then moving pink, blue and green party lights. Then normal light again, at once.",
+  "sound": "A click, silence, then a funny dance beat. A second click, and it is quiet in the middle of a note.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{TOYS} stand on {SHELF}. They do not move. The light goes off."
+    },
+    {
+      "time": "2–4 s",
+      "see": "One eye opens. Then all wake up."
+    },
+    {
+      "time": "4–6 s",
+      "see": "{PARTY}. Blocks jump, a ball rolls by."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The light goes on. Everybody stands still. {LATE}."
+    }
+  ],
+  "avoid": "A cowboy or a space ranger. Creepy dolls. Toys with real brand names."
+}

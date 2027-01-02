@@ -1,0 +1,41 @@
+// Something huge comes up from the deep. It only wants the ice cream.
+import { corners, dot, ease, glow, line, mix, poly, puff, rand, sky, span, story, tune } from "../../kit/story.js";
+
+export default story({
+  line: "Share your snack.", ink: "#12395c", logo: "#fff", bpm: 104, poster: 2.7,
+  music: (m, s) => { tune(m, { mood: "tense", key: 40, scale: "minor" }); m.boom(s(2), 0.9); m.pop(s(3.5), 1, 74); m.roll(s(3.9), [76, 79, 83, 88], "bell", 0.8, 0.1); },
+  scene: ({ W, H, tall }) => {
+    const wave = (x, t, f = 1) => Math.sin(x * 0.006 + t * 1.6) * 13 * f + Math.sin(x * 0.014 - t * 2.1) * 6 * f, egg = (ctx, x, y, a, b, c, r = 0) => { ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(x, y, a, b, r, 0, 7); ctx.fill(); };
+    // The fish looks at us. `open` is how far its mouth is open.
+    const fish = (ctx, t, open, shade, happy) => {
+      const skin = "#2f8f95", deep = "#1f6f7c"; for (const q of [-1, 1]) { ctx.save(); ctx.translate(q * 430, 130); ctx.rotate(q * (0.35 + Math.sin(t * 4) * 0.18)); egg(ctx, q * 90, 20, 170, 74, deep); ctx.strokeStyle = skin; ctx.lineWidth = 12; for (let i = -1; i < 2; i++) { ctx.beginPath(); ctx.moveTo(q * 10, 16 + i * 14); ctx.lineTo(q * 220, 20 + i * 34); ctx.stroke(); } ctx.restore(); }
+      poly(ctx, [[-170, -330], [-90, -470], [-30, -390], [20, -500], [70, -390], [140, -460], [180, -330]], deep); egg(ctx, 0, 60, 500, 430, skin); egg(ctx, 0, 250, 400, 250, "#d8efd6"); for (let i = 0; i < 9; i++) egg(ctx, -300 + rand(i) * 600, -270 + rand(i * 3) * 110, 20 + rand(i * 5) * 26, 16 + rand(i * 5) * 18, "rgba(18,70,90,.3)");
+      const y = mix(130, 70, open), b = mix(16, 250, open), a = mix(happy ? 170 : 300, 360, open); if (happy && open < 0.05) { ctx.strokeStyle = "#12303c"; ctx.lineWidth = 20; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(0, -60, 210, 0.5, Math.PI - 0.5); ctx.stroke(); egg(ctx, 30, 176, 40, 20, "#ff7fa8"); } else egg(ctx, 0, y, a + 34, b + 32, deep); if (open > 0.08) { egg(ctx, 0, y, a, b, "#5a1230"); ctx.save(); ctx.beginPath(); ctx.ellipse(0, y, a, b, 0, 0, 7); ctx.clip(); egg(ctx, 0, y + b * 0.85, a * 0.66, b * 0.6, "#ff7d8c"); for (let i = -4; i < 5; i++) { const e = Math.sqrt(1 - (i / 5.2) ** 2) * b, x = (i / 5.2) * a; poly(ctx, [[x - 36, y - e - 8], [x + 36, y - e - 8], [x, y - e + 66]], "#fff8e8"); poly(ctx, [[x - 34, y + e + 8], [x + 34, y + e + 8], [x, y + e - 54]], "#fff8e8"); } ctx.restore(); }
+      for (const q of [-1, 1]) { egg(ctx, q * 250, -230, 112, 118, skin); dot(ctx, q * 250, -236, 84, "#fff8e8"); if (happy) { ctx.strokeStyle = "#12303c"; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(q * 250, -216, 46, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke(); egg(ctx, q * 330, 40, 66, 40, "rgba(255,125,140,.6)"); } else { dot(ctx, q * 250 - q * 12, -262, 42, "#12303c"); dot(ctx, q * 250 - q * 12 + 14, -278, 13, "#fff"); } }
+      if (shade > 0) { ctx.globalCompositeOperation = "source-atop"; ctx.globalCompositeOperation = "source-over"; }
+    };
+    const cone = (ctx, x, y, r) => { ctx.save(); ctx.translate(x, y); ctx.rotate(r); poly(ctx, [[-30, 0], [30, 0], [0, 92]], "#e0a050"); line(ctx, [[-16, 14], [8, 62]], "#b8742e", 4); line(ctx, [[16, 14], [-8, 62]], "#b8742e", 4); dot(ctx, 0, -16, 38, "#ff7fa8"); dot(ctx, 0, -62, 30, "#fff3d8"); dot(ctx, 0, -98, 11, "#e5333d"); ctx.restore(); };
+    const float = (ctx, t, has, glad) => {
+      line(ctx, [[-44, -20], [-120, -58], [-176, -6]], "#a8663f", 32); line(ctx, [[-30, -6], [-96, -30], [-150, 30]], "#a8663f", 32);
+      egg(ctx, 0, 22, 232, 62, "#e84a6a"); for (let i = 0; i < 5; i++) { const a = -2 + i; ctx.save(); ctx.beginPath(); ctx.ellipse(0, 22, 232, 62, 0, 0, 7); ctx.clip(); poly(ctx, [[a * 104 - 26, -60], [a * 104 + 26, -60], [a * 128 + 32, 100], [a * 128 - 32, 100]], "#fff3e2"); ctx.restore(); }
+      line(ctx, [[14, 0], [74, -56]], "#ffcf3f", 78); line(ctx, [[-10, 6], [-40, -2]], "#2a4fb0", 62); dot(ctx, 122, -112, 46, "#a8663f"); ctx.fillStyle = "#2a1712"; ctx.beginPath(); ctx.arc(126, -120, 50, Math.PI * 1.15, Math.PI * 0.42); ctx.quadraticCurveTo(140, -110, 84, -142); ctx.fill();
+      ctx.fillStyle = "#12303c"; ctx.beginPath(); ctx.roundRect(76, -126, 34, 22, 9); ctx.roundRect(114, -126, 30, 22, 9); ctx.fill(); ctx.fillRect(100, -121, 20, 6); ctx.strokeStyle = "#5a2418"; ctx.lineWidth = 6; ctx.lineCap = "round"; ctx.beginPath(); ctx.arc(104, -92, glad ? 15 : 10, 0.2, Math.PI - 0.4); ctx.stroke();
+      if (glad) line(ctx, [[62, -52], [10, -120 + Math.sin(t * 9) * 8], [-16, -176 + Math.sin(t * 9) * 12]], "#a8663f", 26); else line(ctx, [[62, -46], [-4, -44], [-26, -116]], "#a8663f", 26); if (has) cone(ctx, -28, -152, -0.12);
+    };
+    return (ctx, t) => {
+      const rise = ease.inOut(span(t, 0.6, 2.5)), top = ease.inOut(span(t, 3, 3.9)), sea = mix(tall ? 640 : 330, tall ? 1130 : 780, top), fx = W / 2 + (tall ? 0 : 0), k = tall ? 0.8 : 1;
+      sky(ctx, W, H, "#8fdcf0", "#d8f5ee", "#fff3cf"); glow(ctx, W * 0.84, sea - mix(180, 330, top), 330, "255,240,170", 0.8); dot(ctx, W * 0.84, sea - mix(180, 330, top), 64, "#ffe27a"); for (let i = 0; i < 4; i++) puff(ctx, ((i * 560 + t * 16) % (W + 500)) - 250, sea - 130 - (i % 2) * 90, 170, "rgba(255,255,255,.85)");
+      egg(ctx, W * 0.1, sea + 8, 260, 46, "#6fb88a"); ctx.fillStyle = "#3aa7c4"; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) ctx.lineTo(x, sea - 26 + wave(x + 300, t, 0.7)); ctx.lineTo(W, H); ctx.fill();
+      const front = (a) => { ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.moveTo(0, H); for (let x = 0; x <= W + 20; x += 20) ctx.lineTo(x, sea + 10 + wave(x, t)); ctx.lineTo(W + 20, H); ctx.closePath(); const g = ctx.createLinearGradient(0, sea, 0, mix(H, H * 1.5, top)); g.addColorStop(0, "#2f9fc0"); g.addColorStop(0.4, "#14608f"); g.addColorStop(1, "#06214a"); ctx.fillStyle = g; ctx.fill(); ctx.restore(); };
+      const fk = mix(0.5, tall ? 0.95 : 1, rise) * mix(1, tall ? 0.56 : 0.72, top), deep = mix(tall ? 1420 : 960, tall ? 1270 : 840, rise), px = mix(fx, W * (tall ? 0.33 : 0.34), top), py = mix(deep, sea - (tall ? 130 : 170), top), open = ease.inOut(span(t, 1.5, 2.5)) * (1 - ease.inOut(span(t, 3, 3.5)));
+      const body = () => { ctx.save(); ctx.translate(px, py + Math.sin(t * 2) * 8); ctx.scale(fk, fk); fish(ctx, t, open, 1, t > 3.35); ctx.restore(); };
+      const mx = mix(fx, W * (tall ? 0.72 : 0.71), top), my = sea + wave(mx, t) - 6, fl = () => { ctx.save(); ctx.translate(mx, my); ctx.rotate(Math.sin(t * 1.6) * 0.04); ctx.scale(k * mix(1, 1.25, top), k * mix(1, 1.25, top)); float(ctx, t, t < 3.05, t > 3.4); ctx.restore(); };
+      if (top > 0.02) body(); fl(); front(1);
+      for (let i = 0; i < 7; i++) { ctx.save(); ctx.globalAlpha = 0.1; poly(ctx, [[W * (i / 6) - 60, sea + 20], [W * (i / 6) + 40, sea + 20], [W * (i / 6) - 160 + i * 40, H], [W * (i / 6) - 380 + i * 40, H]], "#c8f6ff"); ctx.restore(); }
+      if (top <= 0.02) { ctx.save(); ctx.beginPath(); ctx.rect(0, sea + 26, W, H); ctx.clip(); glow(ctx, px, py, 900 * fk, "90,210,220", 0.32 * rise); body(); const g = ctx.createLinearGradient(0, sea, 0, H), d = 1 - rise; g.addColorStop(0, `rgba(8,44,92,${0.25 * d})`); g.addColorStop(0.5, `rgba(7,40,86,${0.66 * d + 0.04})`); g.addColorStop(1, `rgba(6,33,74,${0.7 * d + 0.12})`); ctx.fillStyle = g; ctx.fillRect(0, sea + 20, W, H); if (d > 0.4) for (const q of [-1, 1]) { glow(ctx, px + q * 250 * fk, py - 236 * fk, 130, "255,246,190", 0.8); dot(ctx, px + q * 250 * fk, py - 236 * fk, 15, "#fff6c8"); } ctx.restore(); }
+      else { ctx.save(); ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.rect(0, sea + 40, W, H); ctx.clip(); body(); ctx.restore(); }
+      if (t > 3.05) { const q = ease.inOut(span(t, 3.05, 3.7)); ctx.save(); ctx.translate(px, py); ctx.scale(fk, fk); if (q < 1) cone(ctx, mix(500, 60, q), mix(-240, 120, q), -q * 2); else { line(ctx, [[70, 140], [170, 190]], "#e0a050", 30); } ctx.restore(); }
+      for (let i = 0; i < 26; i++) { const q = (t * 0.3 + rand(i)) % 1, x = rand(i * 3) * W, y = mix(H + 20, sea + 50, q); ctx.globalAlpha = 0.5 * Math.sin(q * 3.1); dot(ctx, x + Math.sin(t * 2 + i) * 9, y, 4 + rand(i * 7) * 10, "#bfeefa"); } ctx.globalAlpha = 1; corners(ctx, W, H, 0.3 * (1 - top), "2,16,50");
+    };
+  },
+});
