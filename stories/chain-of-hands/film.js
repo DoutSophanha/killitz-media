@@ -1,0 +1,39 @@
+// Paper hands come from every side, hold each other and lift one person up.
+import { ease, mix, rand, span, story, tune } from "../../kit/story.js";
+import { dot, spring } from "../../kit/util.js";
+import { grain, lay, nudge, overlay, piece, show, step, torn } from "../../kit/paper.js";
+
+const path = (f) => { const p = new Path2D(); f(p); return p; }, SK = ["#f2c29c", "#8b5a3c", "#d99c6c", "#5f3b28", "#c98455", "#f6d3b3"], SL = ["#ff5f45", "#ffc13d", "#2fb58f", "#fff3dd", "#4fa3ff", "#ff94ac"];
+/** One arm. The palm is at 0, 0, it looks up, and the sleeve goes down out of the picture. flat = 1 is an open hand that carries. */
+const arm = (n, flat) => piece(420, 1900, (x) => {
+  const skin = SK[n % 6], hand = new Path2D(), add = (a, b, w, h, r) => { const q = new Path2D(); q.roundRect(-w / 2, -h, w, h + 20, w / 2); hand.addPath(q, new DOMMatrix().translate(a, b).rotate(r)); }; hand.roundRect(-62, -58, 124, 150, 46); hand.roundRect(-44, 60, 88, 170, 20);
+  for (const [a, r, h] of flat ? [[-46, -34, 92], [-17, -12, 112], [15, 10, 112], [44, 32, 94]] : [[-45, -9, 104], [-15, -3, 128], [15, 3, 122], [44, 10, 96]]) add(a, -36, 32, h, r); add(56, 42, 35, 92, flat ? 68 : 48);
+  lay(x, hand, skin, { high: 0.8, edge: null }); x.strokeStyle = "rgba(60,20,10,.2)"; x.lineWidth = 5; x.lineCap = "round"; x.beginPath(); x.arc(20, 30, 52, 2.5, 4.3); x.stroke(); x.beginPath(); x.moveTo(-34, -14); x.quadraticCurveTo(0, -2, 36, -18); x.stroke();
+  lay(x, torn([[-82, 190], [82, 190], [104, 930], [-104, 930]], n + 2, 1), SL[n % 6], { high: 0.9 }); lay(x, torn([[-90, 172], [90, 172], [92, 228], [-92, 228]], n + 5, 1), n % 6 === 3 ? "#ff5f45" : "#fffaf0", { high: 0.4 }); if (n % 3 === 1) { x.save(); x.beginPath(); x.rect(-82, 232, 164, 690); x.clip(); x.fillStyle = "rgba(255,255,255,.35)"; for (let i = 0; i < 9; i++) x.fillRect(-120, 270 + i * 74, 240, 22); x.restore(); }
+});
+export default story({
+  line: "Many hands. One lift.", ink: "#fff3dd", glowing: false, bpm: 96, poster: 5, grain: 0.018,
+  music: (m, s) => { tune(m, { mood: "epic", key: 48 }); for (let i = 0; i < 10; i++) m.paper(s(0.9 + i * 0.2), 0.8); m.boom(s(3.3), 0.6); m.roll(s(4), [72, 76, 79, 84], "bell", 0.7, 0.05); },
+  scene: ({ W, H, tall }) => {
+    const g = grain(W, H, 56), A = Array.from({ length: 6 }, (_, i) => arm(i, 0)), F = Array.from({ length: 6 }, (_, i) => arm(i, 1));
+    const body = (up) => piece(460, 620, (x) => { const c = "#ffc13d", sk = "#a9693f"; if (up) { for (const s of [-1, 1]) { lay(x, path((p) => { p.moveTo(s * 8, 60); p.lineTo(s * 56, 60); p.lineTo(s * 62, 246); p.lineTo(s * 20, 246); p.closePath(); }), "#4fa3ff", { high: 0.5 }); lay(x, path((p) => p.ellipse(s * 50, 254, 36, 17, 0, 0, 7)), "#fffaf0", { high: 0.4 }); lay(x, path((p) => { p.moveTo(s * 46, -96); p.lineTo(s * 150, -222); p.lineTo(s * 178, -198); p.lineTo(s * 72, -40); p.closePath(); }), c, { high: 0.5 }); lay(x, path((p) => p.arc(s * 172, -222, 25, 0, 7)), sk, { high: 0.3 }); } lay(x, path((p) => p.roundRect(-66, -116, 132, 196, 40)), c); }
+      else { lay(x, path((p) => p.roundRect(-84, 70, 176, 62, 30)), "#4fa3ff", { high: 0.5 }); lay(x, path((p) => p.roundRect(40, 78, 54, 176, 24)), "#4fa3ff", { high: 0.5 }); lay(x, path((p) => p.ellipse(82, 254, 42, 17, 0, 0, 7)), "#fffaf0", { high: 0.4 }); lay(x, path((p) => p.roundRect(-88, -84, 126, 200, 46)), c); lay(x, path((p) => { p.moveTo(-40, -50); p.lineTo(66, 66); p.lineTo(40, 92); p.lineTo(-62, -10); p.closePath(); }), "#f2ab1d", { high: 0.5 }); lay(x, path((p) => p.arc(62, 76, 23, 0, 7)), sk, { high: 0.3 }); }
+      const hx = up ? 0 : 6, hy = up ? -176 : -132; lay(x, path((p) => p.arc(hx, hy - 12, 78, 0, 7)), "#2a1420", { high: 0.5 }); lay(x, path((p) => p.ellipse(hx + (up ? 0 : 10), hy + 4, 62, 66, 0, 0, 7)), sk, { high: 0.3 }); lay(x, path((p) => { p.moveTo(hx - 66, hy - 2); p.quadraticCurveTo(hx - 50, hy - 78, hx + 10, hy - 74); p.quadraticCurveTo(hx + 74, hy - 66, hx + 74, hy - 6); p.quadraticCurveTo(hx + 30, hy - 36, hx - 66, hy - 2); }), "#2a1420", { high: 0.1 }); x.strokeStyle = "#2a1420"; x.lineWidth = 6; x.lineCap = "round"; for (const s of [-1, 1]) { x.beginPath(); up ? x.arc(hx + s * 24, hy + 6, 10, Math.PI + 0.3, -0.3) : x.arc(hx + 14 + s * 22, hy + 6, 9, 0.3, Math.PI - 0.3); x.stroke(); } x.beginPath(); up ? x.arc(hx, hy + 20, 21, 0.2, Math.PI - 0.2) : x.arc(hx + 14, hy + 42, 12, Math.PI + 0.5, -0.5); x.stroke(); });
+    const strip = piece(W + 200, 700, (x, w) => lay(x, torn([[-w / 2 + 50, -290], [w / 2 - 50, -300], [w / 2 - 50, 340], [-w / 2 + 50, 340]], 7, 4), "#1a2a66", { high: 1 })), low = body(false), high = body(true), box = piece(620, 320, (x) => lay(x, torn([[-230, -100], [230, -106], [244, 104], [-240, 110]], 3, 3), "#1a2a66", { high: 0.9 }));
+    // from x, from y, angle of the arm. The first ones come from far away in the corners.
+    const ring = Array.from({ length: 10 }, (_, i) => ({ a: -2.72 + i * 0.604, at: 1.1 + i * 0.13 })), lift = tall ? [[-330, 150, -0.5], [-170, 70, -0.24], [0, 40, 0], [170, 70, 0.24], [330, 150, 0.5], [-90, 190, -0.1], [90, 190, 0.1]] : [[-470, 130, -0.62], [-250, 50, -0.3], [0, 20, 0], [250, 50, 0.3], [470, 130, 0.62], [-130, 170, -0.14], [130, 170, 0.14]];
+    return (ctx, t0) => {
+      const t = step(t0, 60), cx = W / 2, cy = tall ? 930 : 560, k = tall ? 0.86 : 0.8, up = ease.inOut(span(t, 3, 4)); ctx.fillStyle = "#2b3f94"; ctx.fillRect(0, 0, W, H); const r = ctx.createRadialGradient(cx, cy, 60, cx, cy, 980); r.addColorStop(0, "#4f6ad0"); r.addColorStop(1, "#2b3f94"); ctx.fillStyle = r; ctx.fillRect(0, 0, W, H);
+      if (up > 0) for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283 + t * 0.06; ctx.fillStyle = `rgba(255,214,110,${0.16 * up})`; ctx.beginPath(); ctx.moveTo(cx, cy - 60); ctx.arc(cx, cy - 60, 1500, a, a + 0.2); ctx.fill(); }
+      // A ring of hands. They look for each other, and then every hand holds its neighbor.
+      const R = tall ? 400 : 395, wide = tall ? 1 : 1.62; const fade = ease.inOut(span(t, 3, 3.6)); ring.forEach(({ a, at }, i) => { const q = ease.out(span(t, at - 0.9 * (i % 5 === 1 ? 1 : 0), at + 0.55)), [nx, ny, nr] = nudge(t, i), out = (1 - q) * 900 + fade * 1100; if (q <= 0 || fade >= 1) return; const x = cx + Math.cos(a) * (R * wide + out) + nx, y = cy + Math.sin(a) * (R * (tall ? 1.15 : 0.9) + out) + ny, face = Math.atan2(cy - y, cx - x) + Math.PI / 2; show(ctx, A[i % 6], x, y, face + nr + Math.sin(t * 2 + i) * 0.03, k * 0.94); });
+      const [nx, ny, nr] = nudge(t, 40), floor = tall ? 1180 : 800, top = tall ? 860 : 580; if (up < 1) show(ctx, box, cx, floor + 84 * k + up * 700, 0, k);
+      const y = mix(floor, top, up); const order = [0, 4, 1, 3, 2, 5, 6]; if (up > 0) order.slice(0, 5).forEach((n) => { const [lx, ly, a] = lift[n], [ax, ay, ar] = nudge(t, n + 20), q = ease.out(span(t, 2.85 + n * 0.05, 3.5 + n * 0.05)); show(ctx, F[(n * 2 + 1) % 6], cx + lx * 0.92 + Math.sin(a) * (1 - q) * -900 + ax, y + ly + 118 + (1 - q) * 900 + ay, a * 0.9 + ar, k * 1.06); });
+      show(ctx, up > 0.35 ? high : low, cx + nx, y - 152 * k + ny - Math.abs(Math.sin(t * 5)) * 14 * span(t, 4, 4.3), nr + (up > 0.35 ? Math.sin(t * 5) * 0.04 : 0), k * (up > 0.35 ? 1.06 : 1));
+      if (up > 0) for (const n of [5, 6]) { const [lx, ly, a] = lift[n], [ax, ay, ar] = nudge(t, n + 20), q = ease.out(span(t, 3, 3.7)); show(ctx, F[(n * 2 + 2) % 6], cx + lx + ax, y + ly + 110 + (1 - q) * 900 + ay, a + ar, k); }
+      if (up > 0) show(ctx, strip, cx, (tall ? 1732 : 1250) + (1 - up) * 300);
+      if (t > 3.8) for (let i = 0; i < 26; i++) { const q = span(t, 3.8, 5.6), a = rand(i) * 6.283, d = (tall ? 330 : 440) + rand(i * 3) * 420 * ease.out(q); ctx.save(); ctx.translate(cx + Math.cos(a) * d * (tall ? 0.9 : 1.5), cy - 20 + Math.sin(a) * d * 0.62 + q * 70); ctx.rotate(t * 2 + i); ctx.globalAlpha = Math.min(1, q * 6); ctx.fillStyle = SL[i % 6]; ctx.fillRect(-11, -8, 22, 16); ctx.restore(); }
+      overlay(ctx, g, 0.5);
+    };
+  },
+});
