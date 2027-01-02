@@ -1,0 +1,64 @@
+{
+  "title": "A Street Full of Color",
+  "group": "Ads",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Color, let loose.",
+  "idea": "Thousands of colored balls jump down a quiet street.",
+  "famous": {
+    "what": "Sony Bravia's \"Balls\" ad (2005)",
+    "url": "https://en.wikipedia.org/wiki/Bravia_(brand)"
+  },
+  "learn": [
+    "One simple thing, a thousand times.",
+    "Slow motion and a soft song.",
+    "A normal place makes it magic."
+  ],
+  "why": "There is no story to follow. It is just beautiful, so people look again.",
+  "good": "screens, paint, toys, candy, holidays",
+  "fields": [
+    {
+      "slot": "THINGS",
+      "label": "What jumps",
+      "example": "thousands of small bouncing balls"
+    },
+    {
+      "slot": "COLORS",
+      "label": "The colors",
+      "example": "red, blue, yellow, green, pink and white"
+    },
+    {
+      "slot": "STREET",
+      "label": "Where",
+      "example": "a steep, sunny street with pale houses"
+    },
+    {
+      "slot": "SMALL",
+      "label": "A small detail",
+      "example": "a frog jumps out of a drain pipe"
+    }
+  ],
+  "look": "Bright, clean 3D. Pale street and houses, so that {COLORS} stand out.",
+  "camera": "Low on the street, looking up the hill. Slow motion. {THINGS} fly past the lens.",
+  "light": "Clear morning sun with a small shadow under each ball.",
+  "sound": "One quiet guitar and a soft voice without words. Hundreds of small, soft bounces.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{STREET}. It is quiet. One ball jumps over the top."
+    },
+    {
+      "time": "2–4 s",
+      "see": "Then ten, then {THINGS}, in {COLORS}."
+    },
+    {
+      "time": "4–6 s",
+      "see": "They come toward us in slow motion, over cars and under trees. {SMALL}."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The last ball rolls slowly to our feet and stops."
+    }
+  ],
+  "avoid": "Broken windows and people who get hit. Fast motion. San Francisco, as in the real ad."
+}

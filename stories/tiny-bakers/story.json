@@ -1,0 +1,64 @@
+{
+  "title": "The Tiny Crew on the Doughnut",
+  "group": "Social trends",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Small crew. Big flavor.",
+  "idea": "A doughnut is a building site. A tiny crew paints it with icing.",
+  "famous": {
+    "what": "The miniature world clips with tilt-shift and stop-motion looks",
+    "url": "https://crepal.ai/blog/aivideo/aivideo-ai-stop-motion-generator-trend/"
+  },
+  "learn": [
+    "Use food as a landscape.",
+    "Give the tiny people real jobs.",
+    "Show the whole thing from start to finished."
+  ],
+  "why": "People love to see something get done, and even more when it is delicious.",
+  "good": "bakeries, cafés, restaurants, kitchens, building companies",
+  "fields": [
+    {
+      "slot": "FOOD",
+      "label": "The big food",
+      "example": "a giant doughnut on a white plate"
+    },
+    {
+      "slot": "CREW",
+      "label": "Who works",
+      "example": "four tiny bakers with white helmets"
+    },
+    {
+      "slot": "JOB",
+      "label": "The big job",
+      "example": "roll pink icing over it with paint rollers"
+    },
+    {
+      "slot": "FINISH",
+      "label": "The last touch",
+      "example": "colorful sprinkles fall from the sky"
+    }
+  ],
+  "look": "Miniature 3D with a tilt-shift look. Soft pink background, shiny icing, toy-like tools, ladders and a small truck.",
+  "camera": "Slow half circle around the plate, a little from above.",
+  "light": "Soft bakery light from the side. Shiny spots on the icing.",
+  "sound": "A happy march with small tools: tap, roll, squeak. A bell at the end.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{FOOD}, still plain. {CREW} arrive with a small truck and a ladder."
+    },
+    {
+      "time": "2–4 s",
+      "see": "They {JOB}. One holds the ladder."
+    },
+    {
+      "time": "4–6 s",
+      "see": "{FINISH}. One catches a sprinkle."
+    },
+    {
+      "time": "6–8 s",
+      "see": "It is done. The crew stands on top and lifts their helmets."
+    }
+  ],
+  "avoid": "Dirty food or insects. Real logos on the truck. Icing that moves through the people."
+}
