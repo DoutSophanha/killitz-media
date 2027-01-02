@@ -1,0 +1,64 @@
+{
+  "title": "The Perfectly Even Picture",
+  "group": "Movies",
+  "kind": "2D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Everything in its place.",
+  "idea": "A pink hotel where everything is exactly in the middle, and one tiny delivery.",
+  "famous": {
+    "what": "The Grand Budapest Hotel (2014)",
+    "url": "https://en.wikipedia.org/wiki/The_Grand_Budapest_Hotel"
+  },
+  "learn": [
+    "Put the camera exactly in front, so left and right are the same.",
+    "Use four soft colors and nothing else.",
+    "Move everything in straight lines: up, down, left, right."
+  ],
+  "why": "A picture that is this tidy feels like a toy box. People stop to look at the details.",
+  "good": "hotels, bakeries, gift boxes, beauty, small shops",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who carries it",
+      "example": "a small bellhop in a purple uniform"
+    },
+    {
+      "slot": "THING",
+      "label": "What they carry",
+      "example": "a tall pile of pink boxes"
+    },
+    {
+      "slot": "PLACE",
+      "label": "The building",
+      "example": "a grand pink hotel with many small windows"
+    },
+    {
+      "slot": "COLORS",
+      "label": "The four colors",
+      "example": "pink, cream, purple and dark red"
+    }
+  ],
+  "look": "Flat 2D storybook illustration, perfectly symmetrical. Only {COLORS}. Small, neat details in every window.",
+  "camera": "Locked exactly in front. It moves only in straight lines, and stops hard. No diagonal moves and no shake.",
+  "light": "Even and soft like a painted stage. Almost no shadows.",
+  "sound": "Plucked strings, a small bell, quick little footsteps on the beat.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{PLACE}, exactly in the middle of the picture. The windows light up one after another."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{HERO} walks in from the left with {THING}, in a perfectly straight line."
+    },
+    {
+      "time": "4–6 s",
+      "see": "A lift goes straight up through the middle of the building. We see every floor."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The top door opens. {HERO} stands in the center and hands over {THING}. Everything is even again."
+    }
+  ],
+  "avoid": "Anything off center. Tilted camera. More than four colors."
+}

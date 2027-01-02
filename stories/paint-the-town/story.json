@@ -1,0 +1,64 @@
+{
+  "title": "The Gray Town Gets Its Color",
+  "group": "Ads",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Gray had its turn.",
+  "idea": "Color explodes over gray apartment blocks, like fireworks in the day.",
+  "famous": {
+    "what": "Sony Bravia's \"Paint\" ad (2006)",
+    "url": "https://en.wikipedia.org/wiki/Paint_(advertisement)"
+  },
+  "learn": [
+    "Use real color in a dull place.",
+    "Cut the explosions to classical music.",
+    "Show no people, so that the color is the star."
+  ],
+  "why": "It is loud, quick and beautiful, and it feels real.",
+  "good": "paint, screens, printers, city festivals, design tools",
+  "fields": [
+    {
+      "slot": "PLACE",
+      "label": "The dull place",
+      "example": "gray apartment blocks under a gray sky"
+    },
+    {
+      "slot": "BURST",
+      "label": "What explodes",
+      "example": "fountains of thick paint"
+    },
+    {
+      "slot": "COLORS",
+      "label": "The colors",
+      "example": "pink, orange, yellow, green, blue and purple"
+    },
+    {
+      "slot": "AFTER",
+      "label": "How it looks after",
+      "example": "every building has its own color and the sky is blue"
+    }
+  ],
+  "look": "Clean 3D. Everything is gray at first, with thick, shiny paint.",
+  "camera": "Wide and low, slowly round the buildings. Some bursts in slow motion.",
+  "light": "Flat gray day. The sun comes out with the color.",
+  "sound": "Fast classical music. Each burst lands on a beat, with a deep thump and a splash.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{PLACE}. Silence. A bird flies off."
+    },
+    {
+      "time": "2–4 s",
+      "see": "The first {BURST} goes up from a roof. Then a second."
+    },
+    {
+      "time": "4–6 s",
+      "see": "{COLORS}, everywhere, in time with the music."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The last drops fall. {AFTER}."
+    }
+  ],
+  "avoid": "Fire, smoke and broken walls. Anything that looks like a war. A clown, like in the real ad."
+}

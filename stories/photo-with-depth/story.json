@@ -1,0 +1,71 @@
+{
+  "title": "The Photo With Depth",
+  "group": "Documentary",
+  "kind": "2D",
+  "added": "2027-01-02T21:04:00+07:00",
+  "line": "One photo. A whole life.",
+  "idea": "An old family photo lies on a table. Then every layer starts to move, and we go inside the moment.",
+  "famous": {
+    "what": "The Ken Burns effect",
+    "url": "https://en.wikipedia.org/wiki/Ken_Burns_effect"
+  },
+  "learn": [
+    "Move slowly across a still photo, so it feels alive.",
+    "Start wide and end on a face, or the other way round.",
+    "Cut the photo into layers, and let the near ones move more than the far ones."
+  ],
+  "why": "Everybody has old photos. When one starts to move, it feels like a memory that comes back.",
+  "good": "family gifts, charity, museums, companies with a long history, wedding and travel",
+  "fields": [
+    {
+      "slot": "PEOPLE",
+      "label": "Who is in the photo",
+      "example": "a parent and a small child next to a bicycle"
+    },
+    {
+      "slot": "PLACE",
+      "label": "Where they are",
+      "example": "a quiet village street with small houses"
+    },
+    {
+      "slot": "TIME",
+      "label": "How old the photo looks",
+      "example": "like the 1940s"
+    },
+    {
+      "slot": "TABLE",
+      "label": "Where the photo lies",
+      "example": "an old wooden table"
+    }
+  ],
+  "look": "One old photo in warm brown tones with a white paper border, soft grain and small scratches. {TIME}. The people, the trees, the houses and the hills are separate layers with real space between them.",
+  "camera": "Very slow push forward through the photo. Near layers move fast, far layers almost not at all.",
+  "light": "Soft sun from behind the houses. Once, a warm light leak runs over the picture.",
+  "sound": "One click of an old camera, warm strings or a soft piano, very quiet birds.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "On {TABLE} lies an old photo of {PEOPLE}."
+    },
+    {
+      "time": "2–4 s",
+      "see": "We come closer, and the border of the photo leaves the picture."
+    },
+    {
+      "time": "4–6 s",
+      "see": "We are inside. In {PLACE} the layers move apart and dust floats in the sun."
+    },
+    {
+      "time": "6–8 s",
+      "see": "Grass moves close to the lens, and the camera stops near {PEOPLE}."
+    }
+  ],
+  "avoid": "Faces that change or melt, people who suddenly walk or talk, strong colors, fast zoom.",
+  "edit": {
+    "pace": "Very slow. Every photo stays for four to seven seconds. Soft crossfades of half a second, and cut to black only once.",
+    "words": "Few words. A year and a place in small white letters, and one sentence per photo at most.",
+    "moves": "Cut people out of the background, fill the hole behind them, and move the layers apart while you push in. Move only 5 to 10 percent. Never change a face.",
+    "color": "Keep the color of the old photo. Add warm light, fine grain and a soft dark edge to all of them, so they fit together.",
+    "sound": "Piano or strings, one camera click for a new photo, and the quiet sound of the place."
+  }
+}
