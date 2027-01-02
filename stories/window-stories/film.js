@@ -1,0 +1,42 @@
+// One yard at dusk, many windows. Every window tells its own small story, and then they all wave.
+import { corners, dot, ease, glow, mix, poly, rand, sky, span, stars, story, towers, tune, walker } from "../../kit/story.js";
+
+export default story({
+  line: "So many *stories.*", accent: "#ffd28a", bpm: 92, poster: 2.8,
+  music: (m, s) => { tune(m, { mood: "groove", key: 45, scale: "minor" }); [0.2, 0.5, 0.8, 1.1, 1.4].forEach((a, i) => m.click(s(a), 0.5 + i * 0.05)); },
+  scene: ({ W, H, tall }) => {
+    const cols = tall ? 3 : 5, rows = tall ? 3 : 2, roof = tall ? 500 : 250, gapx = tall ? 330 : 334, gapy = tall ? 300 : 310, ww = 262, wh = 214;
+    const spot = (i) => [W / 2 + ((i % cols) - (cols - 1) / 2) * gapx, roof + 185 + Math.floor(i / cols) * gapy], tint = ["#ffc56e", "#ff9d86", "#ffd98a", "#8fd6c4", "#ffb45e", "#ffc9a0", "#f6a3b4", "#ffcf7a", "#b8dca0", "#ffb978"];
+    const P = (ctx, x, o) => walker(ctx, x, 172, 236, { stand: true, skin: "#c98a63", ...o });
+    const inside = [
+      (ctx, t, w) => { ctx.fillStyle = "#3a2140"; ctx.beginPath(); ctx.roundRect(8, -8, 130, 130, 10); ctx.fill(); ctx.fillStyle = "#fff4e0"; ctx.fillRect(-6, 34, 60, 12); P(ctx, -56, { coat: "#2f6f8a", hair: "#1d1420", hand: w ? [16, -106] : [26, -62 + Math.sin(t * 9) * 3], hand2: [26, -60 - Math.sin(t * 9) * 3] }); for (let i = 0; i < 3; i++) { const q = (t * 0.4 + i / 3) % 1; ctx.globalAlpha = Math.sin(q * 3.1); dot(ctx, 50 + i * 24, -20 - q * 70, 8, "#3a2140"); ctx.fillRect(56 + i * 24, -52 - q * 70, 4, 32); ctx.globalAlpha = 1; } },
+      (ctx, t, w) => { const a = Math.sin(t * 3) * 0.12; dot(ctx, 88, -50, 30, "#fff1d6"); ctx.save(); ctx.translate(0, 172); ctx.rotate(a); poly(ctx, [[-20, -128], [20, -128], [74, -40], [-74, -40]], "#e5395a"); walker(ctx, 0, 0, 236, { stand: true, coat: "#e5395a", pants: "#e5395a", skin: "#8b5a4f", hair: "#1d1420", hand: [33, -84], hand2: [w ? 14 : -30, -94] }); dot(ctx, -10, -240, 13, "#1d1420"); ctx.restore(); },
+      (ctx, t, w) => { P(ctx, -78, { coat: "#37508f", hand: w ? [14, -106] : [24, -62] }); P(ctx, 78, { coat: "#fff0dc", dir: -1, hair: "#a8452c", hand: w ? [14, -106] : [24, -62] }); ctx.fillStyle = "#7c2f3e"; ctx.fillRect(-52, 46, 104, 80); ctx.fillStyle = "#fff"; ctx.fillRect(-5, 12, 10, 34); glow(ctx, 0, 0, 60, "255,240,180", 0.9); dot(ctx, 0, 2 + Math.sin(t * 9), 6, "#fff6c8"); },
+      (ctx, t) => { for (const [x, h] of [[-92, 90], [92, 120]]) { ctx.fillStyle = "#b5523b"; ctx.fillRect(x - 24, 62, 48, 60); for (let i = -2; i < 3; i++) { ctx.fillStyle = "#1f6a5b"; ctx.beginPath(); ctx.ellipse(x + i * 13, 62 - h / 2, 9, h / 2, i * 0.3, 0, 7); ctx.fill(); } } ctx.fillStyle = "#1d1a2e"; ctx.beginPath(); ctx.ellipse(0, 76, 38, 52, 0, 0, 7); ctx.fill(); dot(ctx, 0, 14, 31, "#1d1a2e"); poly(ctx, [[-29, 8], [-26, -32], [-4, -12]], "#1d1a2e"); poly(ctx, [[29, 8], [26, -32], [4, -12]], "#1d1a2e"); for (const q of [-12, 12]) dot(ctx, q, 12, 6, "#ffe27a"); ctx.strokeStyle = "#1d1a2e"; ctx.lineWidth = 12; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(30, 108); ctx.quadraticCurveTo(84, 100, 62 + Math.sin(t * 3) * 10, 46); ctx.stroke(); },
+      (ctx, t, w) => { ctx.strokeStyle = "#6a3b28"; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(30, 130); ctx.lineTo(62, -70); ctx.lineTo(96, 130); ctx.stroke(); ctx.fillStyle = "#fffaf0"; ctx.fillRect(14, -52, 100, 112); dot(ctx, 64, -6, 26, "#e5484d"); ctx.fillStyle = "#2f6f8a"; ctx.fillRect(14, 30, 100, 30); P(ctx, -56, { coat: "#4c6b3c", hand: w ? [14, -106] : [30, -84 + Math.sin(t * 6) * 5], hair: "#3a2140" }); },
+      (ctx, t, w) => { P(ctx, -20, { coat: "#f2b632", hair: "#5a2c1c", hand: w ? [14, -106] : [18, -100] }); const x = 46 + Math.sin(t * 2) * 8; ctx.strokeStyle = "#3a2140"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(20, -66); ctx.lineTo(x, 0); ctx.stroke(); ctx.fillStyle = "#e5395a"; ctx.beginPath(); ctx.ellipse(x + 16, -40, 32, 40, 0, 0, 7); ctx.fill(); },
+      (ctx, t, w) => { ctx.fillStyle = "#7c2f3e"; ctx.beginPath(); ctx.roundRect(-100, -30, 110, 160, 34); ctx.fill(); ctx.fillStyle = "#3a2140"; ctx.fillRect(78, -40, 6, 170); poly(ctx, [[58, -38], [104, -38], [94, -86], [68, -86]], "#fff3cf"); glow(ctx, 81, -30, 120, "255,240,190", 0.7); P(ctx, -46, { coat: "#3f7f78", hair: "#e8e2da", hand: w ? [14, -106] : [22, -58] }); w || poly(ctx, [[-10, 24], [18, 14], [18, 50], [-10, 58]], "#fffaf0"); },
+      (ctx, t, w) => { for (let i = 0; i < 4; i++) { const x = 8 + i * 32; ctx.fillStyle = "#b5523b"; ctx.fillRect(x - 11, 86, 22, 40); dot(ctx, x, 64 - (i % 2) * 14, 16, ["#e5395a", "#fff", "#8a4fb0", "#fff"][i]); ctx.fillStyle = "#1f6a5b"; ctx.fillRect(x - 2, 70, 4, 18); } P(ctx, -70, { coat: "#37508f", hair: "#a8452c", hand: w ? [14, -106] : [30, -72] }); },
+      (ctx, t, w) => { ctx.fillStyle = "#2c3a3f"; ctx.fillRect(-10, 76, 140, 60); ctx.beginPath(); ctx.roundRect(20, 32, 76, 46, 8); ctx.fill(); for (let i = 0; i < 4; i++) { const q = (t * 0.5 + i / 4) % 1; ctx.globalAlpha = 0.7 * (1 - q); dot(ctx, 58 + Math.sin(i * 2 + t) * 14, 24 - q * 100, 10 + q * 18, "#fff"); } ctx.globalAlpha = 1; P(ctx, -46, { coat: "#fffaf0", hand: w ? [14, -106] : [32, -62] }); ctx.fillStyle = "#fffaf0"; ctx.beginPath(); ctx.roundRect(-68, -96, 48, 40, 14); ctx.fill(); },
+      (ctx, t, w) => { for (let i = 0; i < 7; i++) dot(ctx, -108 + i * 36, -84 + Math.sin(i * 1.05) * 16, 8, ["#e5395a", "#fff3cf", "#2f6f8a"][i % 3]); P(ctx, -44, { coat: "#8a4fb0", hand: w ? [14, -106] : [22, -96 + Math.sin(t * 6) * 6] }); P(ctx, 50, { dir: -1, coat: "#2f6f8a", hair: "#5a2c1c", hand: w ? [14, -106] : [22, -96 - Math.sin(t * 6) * 6] }); },
+    ];
+    const order = tall ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], yard = roof + 30 + rows * gapy;
+    return (ctx, t) => {
+      const q = ease.inOut(span(t, 1.3, 2.3)) * (1 - ease.inOut(span(t, 3.3, 4.1))), z = mix(1 + t * 0.008, tall ? 2.9 : 3.1, q), [hx, hy] = spot(1), wave = t > 4.1;
+      ctx.save(); ctx.translate(W / 2, mix(H / 2, tall ? 980 : 560, q)); ctx.scale(z, z); ctx.translate(-mix(W / 2, hx, q), -mix(H / 2, hy, q));
+      sky(ctx, W, H, "#191747", "#5b3276", "#e07a68"); stars(ctx, W, roof, t, 60); dot(ctx, W * 0.86, roof * 0.42, 38, "#ffeec8"); glow(ctx, W * 0.86, roof * 0.42, 190, "255,220,170", 0.5); towers(ctx, W, roof + 20, { color: "#3b2760", min: 30, max: 120, wide: 170, on: 0.12, n: 4 });
+      const g = ctx.createLinearGradient(0, roof, 0, yard + 60); g.addColorStop(0, "#40305f"); g.addColorStop(1, "#271d45"); ctx.fillStyle = g; ctx.fillRect(-50, roof, W + 100, H); ctx.fillStyle = "#56407a"; ctx.fillRect(-50, roof - 16, W + 100, 26);
+      ctx.fillStyle = "rgba(255,255,255,.035)"; for (let i = 0; i < 260; i++) ctx.fillRect(Math.floor(rand(i) * W / 44) * 44, roof + 24 + Math.floor(rand(i * 3) * 34) * 20, 38, 14);
+      order.forEach((n, i) => {
+        const [x, y] = spot(i), on = i === 1 ? 1 : span(t, i < 6 && i % 2 ? 0 : 0.25 + rand(i) * (i % 3 ? 0.4 : 3.4), (i < 6 && i % 2 ? 0 : 0.25 + rand(i) * (i % 3 ? 0.4 : 3.4)) + 0.08), c = tint[n]; ctx.save(); ctx.translate(x, y);
+        ctx.fillStyle = "#1a1334"; ctx.fillRect(-ww / 2 - 13, -wh / 2 - 13, ww + 26, wh + 26); ctx.fillStyle = "#2b2150"; ctx.fillRect(-ww / 2, -wh / 2, ww, wh);
+        if (on) { glow(ctx, 0, 0, 290, "255,180,100", 0.26 * on); ctx.save(); ctx.globalAlpha = on; ctx.beginPath(); ctx.rect(-ww / 2, -wh / 2, ww, wh); ctx.clip(); ctx.fillStyle = c; ctx.fillRect(-ww / 2, -wh / 2, ww, wh); glow(ctx, 0, -70, 190, "255,250,225", 0.6); inside[n](ctx, t + i, wave); ctx.restore(); }
+        ctx.fillStyle = "#6b5290"; ctx.fillRect(-ww / 2 - 22, wh / 2 + 4, ww + 44, 15); ctx.restore();
+      });
+      ctx.fillStyle = "#191234"; ctx.fillRect(-50, yard, W + 100, H); for (let i = 0; i < 16; i++) dot(ctx, i * W / 14, yard + 14, 34 + rand(i) * 36, "#191234"); ctx.restore();
+      // Our own window, close to the lens.
+      ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + q * 0.9, 1 + q * 0.9); ctx.translate(-W / 2, -H / 2); ctx.fillStyle = "#0d0920"; const e = tall ? 62 : 120; for (const s of [0, 1]) { ctx.save(); if (s) { ctx.translate(W, 0); ctx.scale(-1, 1); } ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(e, -10); ctx.quadraticCurveTo(e * 1.1, H * 0.5, e * 0.55, H * 0.7); ctx.quadraticCurveTo(e * 0.9, H * 0.9, e, H + 10); ctx.lineTo(-10, H + 10); ctx.fill(); ctx.restore(); } ctx.fillRect(-10, H - (tall ? 250 : 130), W + 20, 260); ctx.restore();
+      corners(ctx, W, H, 0.35, "8,4,30");
+    };
+  },
+});

@@ -1,0 +1,64 @@
+{
+  "title": "The 1930s Cartoon Walk",
+  "group": "Animation",
+  "kind": "2D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "A walk worth whistling.",
+  "idea": "An ice cream cone with rubber legs walks through a town where everything bounces.",
+  "famous": {
+    "what": "The Skeleton Dance (1929)",
+    "url": "https://en.wikipedia.org/wiki/The_Skeleton_Dance"
+  },
+  "learn": [
+    "Arms and legs like rubber hoses, without elbows.",
+    "Everything moves up and down on the beat, houses too.",
+    "Black, white, film scratches and a round opening."
+  ],
+  "why": "It is silly and old, so it looks new between all the polished videos.",
+  "good": "ice cream, snacks, candy, barbers, music",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who walks",
+      "example": "an ice cream cone with a face, white gloves and big shoes"
+    },
+    {
+      "slot": "TOWN",
+      "label": "What bounces",
+      "example": "small houses and trees with faces"
+    },
+    {
+      "slot": "TUNE",
+      "label": "What it does",
+      "example": "whistles, with small music notes"
+    },
+    {
+      "slot": "TREAT",
+      "label": "The little joke",
+      "example": "it eats its own cherry"
+    }
+  ],
+  "look": "Black and white cartoon from about 1930. Thick ink lines, big round eyes, film grain, scratches, a small shake.",
+  "camera": "Straight from the side. The background goes by and repeats.",
+  "light": "Flat. Darker corners like an old projector.",
+  "sound": "Old, scratchy jazz with a whistle, a wood block for each step, a slide whistle for the joke.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "A black picture opens in a circle. {HERO} walks in place."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{TOWN} go by and bounce to the beat."
+    },
+    {
+      "time": "4–6 s",
+      "see": "The hero {TUNE}. A house whistles back."
+    },
+    {
+      "time": "6–8 s",
+      "see": "{TREAT}, and winks at us."
+    }
+  ],
+  "avoid": "Round mouse ears. Old, hurtful jokes about people. Color."
+}
