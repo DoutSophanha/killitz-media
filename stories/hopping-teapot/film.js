@@ -1,0 +1,24 @@
+// An object with no face that still has feelings. It hops, tries and succeeds.
+import { bunch, clay, corners, ease, mix, orb, put, sky, span, story, THREE, tube, tune, world } from "../../kit/story.js";
+
+export default story({
+  line: "Made with a little heart.", ink: "#3c2233", bpm: 124, poster: 3.3,
+  music: (m, s) => { tune(m, { mood: "play", key: 55 }); [0.55, 1.1, 1.65].forEach((a, i) => m.pop(s(a), 1, 66 + i * 4)); m.every(s(2.5), s(3.5), 0.25, (b, i) => m.drop(b, 0.35, 80 + i)); m.bell(s(3.8), 91, 1); },
+  scene: (env) => {
+    const s = world(env, { floor: "#f6cf9f", back: 1.85, fov: 26, exposure: 0.84, light: { from: [4, 8, 6], strength: 2.3, reach: 6, color: "#fff2dc" }, fill: "#b98f6e", panels: [[0, 7, 2, 7, 4, "#fff", 4], [-6, 2, 3, 2, 6, "#ffd0b0", 3]] });
+    const pot = new THREE.Group(), body = new THREE.Group(), red = clay("#e25b4a", { roughness: 0.25, clearcoat: 0.8 }), cream = clay("#fff3e0", { roughness: 0.3 }), v = (...a) => new THREE.Vector3(...a); pot.add(body); s.add(pot);
+    const lathe = (p, m) => { const l = new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(p.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(40), 64), m); l.castShadow = l.receiveShadow = true; return l; };
+    body.add(lathe([[0.02, 0.02], [0.4, 0.03], [0.6, 0.22], [0.66, 0.48], [0.56, 0.76], [0.36, 0.9], [0.34, 0.92]], red)); for (const a of [0.22, 0.3]) { const r = new THREE.Mesh(new THREE.TorusGeometry(a > 0.25 ? 0.655 : 0.63, 0.014, 10, 72), cream); r.rotation.x = Math.PI / 2; put(r, 0, a + 0.1, 0, body); }
+    const lid = put(bunch(lathe([[0.38, 0], [0.34, 0.07], [0.2, 0.14], [0.02, 0.17]], red), put(orb(0.085, cream), 0, 0.23, 0)), 0, 0.9, 0, body);
+    const pipe = (pts, r) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 20), red); m.castShadow = true; return m; }; body.add(pipe([v(-0.5, 0.74, 0), v(-0.85, 0.8, 0), v(-0.98, 0.52, 0), v(-0.82, 0.28, 0), v(-0.56, 0.26, 0)], 0.055), pipe([v(0.5, 0.32, 0), v(0.78, 0.42, 0), v(0.92, 0.68, 0), v(1.08, 0.86, 0)], 0.09)); put(orb(0.1, red, 1, 0.6, 1), 1.08, 0.87, 0, body);
+    const cup = put(bunch(lathe([[0.02, 0.02], [0.2, 0.02], [0.3, 0.16], [0.34, 0.42], [0.31, 0.42], [0.26, 0.14], [0.02, 0.06]], clay("#3f9a94", { roughness: 0.3, clearcoat: 0.6, side: THREE.DoubleSide }))), 1.55, 0, 0.1); s.add(cup); const tea = put(tube(0.3, 0.27, 0.02, clay("#c9772e", { roughness: 0.1 })), 0, 0.1, 0, cup), flow = tube(0.028, 0.02, 1, clay("#d98a3c", { roughness: 0.1 })); s.add(flow); const steam = Array.from({ length: 6 }, () => { const o = orb(0.09, new THREE.MeshBasicMaterial({ color: "#fff", transparent: true, opacity: 0.4 })); o.castShadow = false; return s.add(o); });
+    return (ctx, t, sub) => {
+      const H0 = [[-3.6, 0], [-2.6, 0.55], [-1.5, 1.1], [-0.45, 1.65]]; let x = -3.6, up = 0, sq = 0; for (let i = 0; i < 3; i++) { const q = span(t, H0[i][1], H0[i + 1][1]); if (q > 0) { x = mix(H0[i][0], H0[i + 1][0], q); up = q < 1 ? Math.sin(q * Math.PI) * 0.75 : 0; sq = q < 1 ? -Math.sin(q * Math.PI) * 0.16 : 0; } const d = t - H0[i + 1][1]; if (d > 0 && d < 0.16) sq = 0.24 * Math.sin((d / 0.16) * Math.PI); }
+      const look = t > 1.9 && t < 2.3 ? Math.sin((t - 1.9) * 15) * 0.12 : 0, tip = ease.inOut(span(t, 2.2, 2.6)) * (1 - ease.inOut(span(t, 3.5, 3.85))), joy = Math.abs(Math.sin(span(t, 3.95, 4.9) * Math.PI * 2)) * 0.35;
+      pot.position.set(x + tip * 0.3, up + tip * 0.62 + joy, 0); pot.rotation.y = look * 2 + Math.sin(span(t, 3.95, 4.9) * Math.PI) * 0.5; body.scale.set(1 + sq * 0.7, 1 - sq, 1 + sq * 0.7); body.rotation.z = -tip * 0.82 - up * 0.12 + look; lid.position.y = 0.9 + Math.max(0, up - 0.3) * 0.2 + joy * 0.3; lid.rotation.z = tip * 0.12;
+      const pour = span(t, 2.55, 2.7) * (1 - span(t, 3.35, 3.5)), fill = span(t, 2.7, 3.5), top = new THREE.Vector3(1.16, 0.86, 0).applyEuler(body.rotation).add(pot.position), low = 0.12 + fill * 0.25; flow.visible = pour > 0.02; flow.position.set(mix(top.x, 1.55, 0.5), (top.y + low) / 2, 0.06); flow.scale.set(pour, Math.max(0.01, top.y - low), pour); flow.rotation.z = Math.atan2(top.x - 1.55, top.y - low) * -1; tea.position.y = 0.08 + fill * 0.28; tea.scale.setScalar(0.72 + fill * 0.3); cup.position.y = Math.sin(span(t, 3.6, 3.9) * Math.PI) * 0.12;
+      steam.forEach((o, i) => { const q = (t * 0.5 + i / 6) % 1; o.visible = t > 3; o.position.set(1.55 + Math.sin(t * 2 + i * 2) * 0.1, 0.5 + q * 1.1, 0.1); o.scale.setScalar(0.5 + q * 1.5); o.material.opacity = 0.34 * (1 - q) * span(t, 3, 3.6); });
+      sky(ctx, env.W, env.H, "#ffe0b8", "#f6cf9f"); const c = mix(-1.1, 0.35, ease.inOut(span(t, 0.2, 2.2))) * (env.tall ? 1 : 0.8) + (env.tall ? 0.15 : 0); s.view([c + 0.4, 1.9, 7.4], [c, env.tall ? 0.95 : 1.05, 0]); s.paint(ctx, sub); corners(ctx, env.W, env.H, 0.16, "150,70,30");
+    };
+  },
+});
