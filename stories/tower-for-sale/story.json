@@ -1,0 +1,65 @@
+{
+  "title": "The Tower for Sale",
+  "group": "2.5D stories",
+  "kind": "2.5D",
+  "added": "2027-01-02T21:14:00+07:00",
+  "line": "Read before you sign.",
+  "idea": "A very elegant person sells something very big. It does not belong to them.",
+  "famous": {
+    "what": "Victor Lustig and the Eiffel Tower, 1925",
+    "url": "https://en.wikipedia.org/wiki/Victor_Lustig"
+  },
+  "learn": [
+    "Put the thing that is sold in the middle, behind both people, in every shot.",
+    "Show the deal with two simple things: a paper and a bag.",
+    "Let one person run away while the other is still happy."
+  ],
+  "why": "We see the trick before the buyer does. It is funny, and everybody remembers the lesson.",
+  "good": "banks and finance, contracts and law apps, security, real estate, schools",
+  "fields": [
+    {
+      "slot": "SELLER",
+      "label": "Who sells",
+      "example": "a thin person with a top hat, a dark suit and a red tie"
+    },
+    {
+      "slot": "BUYER",
+      "label": "Who buys",
+      "example": "a round, happy person with a brown hat and a mustard coat"
+    },
+    {
+      "slot": "THING",
+      "label": "What is sold",
+      "example": "a very tall iron tower"
+    },
+    {
+      "slot": "WORDS",
+      "label": "The words we hear",
+      "example": "it was not his tower"
+    }
+  ],
+  "look": "2.5D cartoon. {SELLER} and {BUYER} are flat 2D drawings like paper dolls, with a thick dark outline and big round eyes. {THING} stands in a real 3D park with two rows of round trees, soft clay colors and real shadows.",
+  "camera": "Low at the start, so the tower looks huge. Then a slow half circle, and back until the buyer looks very small. It never stops.",
+  "light": "Clear morning sun from the left, green grass, light blue sky.",
+  "sound": "Small street band with a light beat, a pen on paper, a cash bell, quick little steps.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{SELLER} points up at {THING}. {BUYER} looks up with big eyes."
+    },
+    {
+      "time": "2–4 s",
+      "see": "They trade: a paper for a bag full of money. A sign that says SOLD falls from above."
+    },
+    {
+      "time": "4–6 s",
+      "see": "The seller tiptoes away with the bag and then runs. The words appear: {WORDS}."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The buyer stands alone under the huge tower, reads the paper again, and the eyes get bigger."
+    }
+  ],
+  "avoid": "Real money notes, real company names, 3D people, violence, a mean laugh.",
+  "fact": "In 1925 Victor Lustig came to Paris, said that he worked for the government, and sold the Eiffel Tower to a dealer as old metal. Then he left the country. Later he tried it a second time."
+}
