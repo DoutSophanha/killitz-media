@@ -3,6 +3,9 @@ node_modules/
 out/
 public/media/
 src/lib/styles.json
+src/lib/stories.json
+src/lib/clips.json
+src/lib/fill.mjs
 src/components/logo.json
 src/app/fonts/
 src/app/icon.svg

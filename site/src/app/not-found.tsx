@@ -12,7 +12,7 @@ export default function NotFound() {
           <EmptyDescription>The link may be old.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button nativeButton={false} render={<Link href="/#styles" />}>See the styles</Button>
+          <Button nativeButton={false} render={<Link href="/#clips" />}>See the prompts</Button>
         </EmptyContent>
       </Empty>
     </main>
