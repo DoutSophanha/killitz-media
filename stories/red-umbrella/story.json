@@ -1,0 +1,64 @@
+{
+  "title": "One Color in a Gray World",
+  "group": "Movies",
+  "kind": "2D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Be the one they see.",
+  "idea": "Everything is gray except one person, who walks against the crowd.",
+  "famous": {
+    "what": "Schindler's List (1993)",
+    "url": "https://en.wikipedia.org/wiki/Schindler's_List"
+  },
+  "learn": [
+    "Take the color out of the whole picture, and leave it on one thing.",
+    "Keep that one thing small at first, so people have to find it.",
+    "Let it move against everybody else."
+  ],
+  "why": "The eye goes to the only color by itself. You never have to say \"look here\".",
+  "good": "fashion, umbrellas and bags, personal brands, any product with one strong color",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "The one in color",
+      "example": "a person in a red coat with a red umbrella"
+    },
+    {
+      "slot": "COLOR",
+      "label": "The only color",
+      "example": "bright red"
+    },
+    {
+      "slot": "PLACE",
+      "label": "Where it happens",
+      "example": "a wet city street with tall gray buildings"
+    },
+    {
+      "slot": "CROWD",
+      "label": "Everybody else",
+      "example": "gray people with gray umbrellas"
+    }
+  ],
+  "look": "Clean, flat 2D illustration with soft paper grain. Everything is in shades of gray. Only {HERO} has color, and that color is {COLOR}.",
+  "camera": "Level and calm, from the side. It slides along with the hero at walking speed and comes a little closer in every shot.",
+  "light": "Overcast, soft, no hard shadows. The wet ground mirrors everybody, and the one color shines in it.",
+  "sound": "Soft rain, slow piano, footsteps. One warm string note when the crowd opens.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{PLACE} in the rain. {CROWD} all walk to the left. Nothing has color."
+    },
+    {
+      "time": "2–4 s",
+      "see": "Far away, between them, {HERO} appears and walks to the right."
+    },
+    {
+      "time": "4–6 s",
+      "see": "The camera follows. People pass close to the lens and hide the hero for a moment."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The crowd opens. {HERO} stands out alone, and the color spreads into the reflection on the ground."
+    }
+  ],
+  "avoid": "A second color anywhere, even on signs or lights. A sad face. Fast cuts."
+}

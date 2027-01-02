@@ -1,0 +1,64 @@
+{
+  "title": "The Line on the Map",
+  "group": "Movies",
+  "kind": "Paper",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "The long way is the story.",
+  "idea": "A red line travels over an old map, with a small plane in front.",
+  "famous": {
+    "what": "Raiders of the Lost Ark (1981)",
+    "url": "https://en.wikipedia.org/wiki/Raiders_of_the_Lost_Ark"
+  },
+  "learn": [
+    "Show a long trip as one moving line.",
+    "Put pictures of the real places on top of the map.",
+    "Stop for a moment in every place."
+  ],
+  "why": "Ten hours of travel become five seconds, and nobody is lost.",
+  "good": "travel, shipping, coffee and food with a long way behind it, events on tour",
+  "fields": [
+    {
+      "slot": "VEHICLE",
+      "label": "What travels",
+      "example": "a small old propeller plane"
+    },
+    {
+      "slot": "FROM",
+      "label": "The start",
+      "example": "a harbor town"
+    },
+    {
+      "slot": "STOPS",
+      "label": "On the way",
+      "example": "mountains, a desert with a camel, a green island"
+    },
+    {
+      "slot": "TO",
+      "label": "The end",
+      "example": "a small beach with one palm tree"
+    }
+  ],
+  "look": "Old paper map in warm brown and cream, folded lines, ink drawings of mountains and waves, one bold red line.",
+  "camera": "From above, close to the paper. It follows the vehicle and turns a little with it.",
+  "light": "Warm lamp light over a table. Soft shadow under the vehicle.",
+  "sound": "A brave march on small drums and a flute. A propeller. Paper that moves.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "A finger taps {FROM} on the map. {VEHICLE} takes off and a red line starts behind it."
+    },
+    {
+      "time": "2–4 s",
+      "see": "The line crosses {STOPS}. Small paper pictures stand up where it goes by."
+    },
+    {
+      "time": "4–6 s",
+      "see": "A storm cloud made of cotton. The plane shakes and comes through."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The line stops at {TO}, with a small red cross."
+    }
+  ],
+  "avoid": "Real country borders and names, unless they are right. A hat and a whip. A modern map app."
+}
