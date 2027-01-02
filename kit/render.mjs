@@ -3,6 +3,8 @@
 //   node kit/render.mjs look 03-big-type 1 2.5 4      some moments of a film, wide and vertical, in work/look-03-big-type.jpg
 //   node kit/render.mjs film 03-big-type              the finished videos, poster and preview, in styles/03-big-type/
 //   node kit/render.mjs film all
+//   node kit/render.mjs film red-umbrella            a story from stories/. "film stories" makes all of them
+//   node kit/render.mjs pictures endless-stairs      only three pictures of a story that has no video yet
 //   node kit/render.mjs play 03-big-type              watch it live in your browser
 //
 // Options: --wide or --tall for one size, --samples=8 for the number of moments in one frame (more is smoother and slower).
@@ -15,11 +17,13 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 import { findChrome } from "./chrome.mjs";
 
-const root = path.join(import.meta.dirname, ".."), work = path.join(root, "work"), FPS = 60;
+const root = path.join(import.meta.dirname, ".."), work = path.join(root, "work");
 const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), [mode, ...args] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const samples = +(flags.find((f) => f.startsWith("--samples="))?.slice(10) ?? 6);
 const sizes = flags.includes("--wide") ? ["wide"] : flags.includes("--tall") ? ["tall"] : ["wide", "tall"];
-const all = readdirSync(path.join(root, "styles")).filter((d) => existsSync(path.join(root, "styles", d, "film.js"))).sort();
+const inside = (folder) => readdirSync(path.join(root, folder)).filter((d) => existsSync(path.join(root, folder, d, "film.js"))).sort();
+// A style is called "03-big-type". A story is called "stories/red-umbrella".
+const all = [...inside("styles"), ...inside("stories").map((d) => `stories/${d}`)], home = (film) => path.join(root, film.includes("/") ? film : `styles/${film}`), short = (film) => film.split("/").at(-1);
 
 const types = { ".js": "text/javascript", ".html": "text/html", ".json": "application/json", ".woff2": "font/woff2" };
 const server = createServer(async (q, r) => {
@@ -55,7 +59,7 @@ const grab = async (page, t) => Buffer.from(await page.evaluate((x) => window.pi
 
 const look = async (film, times) => {
   const made = await Promise.all(sizes.map(async (size) => {
-    const page = await open(film, size), dir = path.join(work, `look-${film}-${size}`);
+    const page = await open(film, size), dir = path.join(work, `look-${short(film)}-${size}`);
     await rm(dir, { recursive: true, force: true });
     await mkdir(dir, { recursive: true });
     for (const [i, t] of times.entries()) await writeFile(path.join(dir, `${String(i).padStart(2, "0")}.jpg`), await grab(page, t));
@@ -67,6 +71,18 @@ const look = async (film, times) => {
   console.log(made.join("\n"));
 };
 
+/** Three pictures for a story whose video comes later. The moments are "pictures" in story.json. */
+const pictures = async (film) => {
+  const dir = home(film), page = await open(film, "wide"), times = JSON.parse(await readFile(path.join(dir, "story.json"), "utf8")).pictures, temp = path.join(work, `${short(film)}.jpg`);
+  for (const [i, t] of times.entries()) {
+    await writeFile(temp, await grab(page, t));
+    ffmpeg("-i", temp, "-vf", "scale=1280:-2:flags=lanczos", "-q:v", "4", path.join(dir, `picture-${i + 1}.jpg`));
+  }
+  await rm(temp, { force: true });
+  await page.close();
+  console.log(`${film}: ${times.length} pictures`);
+};
+
 /** What an ffmpeg sound filter says about a file. */
 const listen = async (file, filter) => {
   const probe = spawn("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-vn", "-af", filter, "-f", "null", "-"]);
@@ -76,13 +92,13 @@ const listen = async (file, filter) => {
   return log;
 };
 const render = async (film) => {
-  const dir = path.join(root, "styles", film), temp = path.join(work, film);
+  const dir = home(film), temp = path.join(work, short(film));
   await mkdir(temp, { recursive: true });
   for (const size of sizes) {
-    const began = Date.now(), page = await open(film, size), { seconds, poster, rate = 9 } = await page.evaluate(() => window.film);
+    const began = Date.now(), page = await open(film, size), { seconds, poster, rate = 9, fps: FPS, small } = await page.evaluate(() => window.film);
     const raw = path.join(temp, "music.wav"), silent = path.join(temp, `${size}.mp4`), total = Math.round(seconds * FPS);
     await writeFile(raw, Buffer.from(await page.evaluate(() => window.sound()), "base64"));
-    const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", `${rate}M`, "-bufsize", `${rate * 2}M`, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", silent], { stdio: ["pipe", "inherit", "inherit"] });
+    const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", String(FPS), "-i", "-", "-vf", `scale=${small ? (size === "tall" ? "720:1280:" : "1280:720:") : ""}out_color_matrix=bt709:out_range=tv`, "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-maxrate", `${rate}M`, "-bufsize", `${rate * 2}M`, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", silent], { stdio: ["pipe", "inherit", "inherit"] });
     for (let i = 0; i < total; i++) if (!ff.stdin.write(await grab(page, i / FPS))) await new Promise((ok) => ff.stdin.once("drain", ok));
     ff.stdin.end();
     const code = await new Promise((ok) => ff.on("close", ok));
@@ -104,11 +120,11 @@ const render = async (film) => {
       const frames = path.join(temp, "frames");
       await rm(frames, { recursive: true, force: true });
       await mkdir(frames);
-      ffmpeg("-i", silent, "-vf", "fps=15,scale=640:-2:flags=lanczos", path.join(frames, "%03d.png"));
+      ffmpeg("-i", silent, "-vf", `fps=${small ? 10 : 15},scale=${small ? 400 : 640}:-2:flags=lanczos`, path.join(frames, "%03d.png"));
       const list = readdirSync(frames).sort().map((f) => path.join(frames, f));
       // A light, silent version for the cards on the website.
-      ffmpeg("-i", silent, "-an", "-vf", "fps=30,scale=960:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "900k", "-bufsize", "1800k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", path.join(dir, "card.mp4"));
-      execFileSync("img2webp", ["-loop", "0", "-lossy", "-q", "62", "-m", "4", "-d", "67", ...list, "-o", path.join(dir, "preview.webp")], { stdio: "ignore" });
+      ffmpeg("-i", silent, "-an", "-vf", `fps=30,scale=${small ? 800 : 960}:-2:flags=lanczos`, "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-maxrate", "900k", "-bufsize", "1800k", "-pix_fmt", "yuv420p", "-movflags", "+faststart", path.join(dir, "card.mp4"));
+      execFileSync("img2webp", ["-loop", "0", "-lossy", "-q", small ? "50" : "62", "-m", "4", "-d", small ? "100" : "67", ...list, "-o", path.join(dir, "preview.webp")], { stdio: "ignore" });
     }
     // For the phone pages: a cover, and the first picture, which shows while the video loads.
     if (size === "tall") for (const [name, at] of [["poster", poster], ["start", 0]]) ffmpeg("-ss", String(at), "-i", silent, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", path.join(dir, `${name}-vertical.jpg`));
@@ -118,9 +134,9 @@ const render = async (film) => {
 };
 
 try {
-  const wanted = args[0] === "all" ? all : all.filter((f) => f === args[0] || f.startsWith(args[0] ?? "-"));
-  if (!["look", "film"].includes(mode) || !wanted.length) throw new Error(`Use: node kit/render.mjs look|film|play <style>\nStyles: ${all.join(", ")}`);
-  for (const film of wanted) await (mode === "film" ? render(film) : look(film, args.slice(1).map(Number)));
+  const wanted = args[0] === "all" ? all : args[0] === "stories" ? all.filter((f) => f.includes("/") && (mode !== "film" || existsSync(path.join(home(f), "sample.mp4")))) : all.filter((f) => short(f) === args[0] || short(f).startsWith(args[0] ?? "-"));
+  if (!["look", "film", "pictures"].includes(mode) || !wanted.length) throw new Error(`Use: node kit/render.mjs look|film|pictures|play <style>\nStyles: ${all.join(", ")}`);
+  for (const film of wanted) await (mode === "film" ? render(film) : mode === "pictures" ? pictures(film) : look(film, args.slice(1).map(Number)));
 } finally {
   await browser.close();
   server.close();

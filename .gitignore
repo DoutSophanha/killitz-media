@@ -1,3 +1,40 @@
 node_modules/
 work/
 .DS_Store
+
+# The readable text of the locked prompts. On GitHub they are only in the .locked files. A new prompt is locked until its name is in kit/open.json.
+FULL-PROMPT.md
+stories/*/story.json
+kit/prompt/styles/*.md
+# open prompts
+!kit/prompt/styles/01-dark-studio.md
+!kit/prompt/styles/05-clear-glass.md
+!kit/prompt/styles/06-paper-cut.md
+!kit/prompt/styles/07-soft-clay.md
+!kit/prompt/styles/14-pixel-quest.md
+!kit/prompt/styles/16-command-line.md
+!kit/prompt/styles/30-3d-people.md
+!stories/chain-reaction/story.json
+!stories/clay-becomes/story.json
+!stories/clean-white-paper/story.json
+!stories/dark-case-file/story.json
+!stories/folding-city/story.json
+!stories/fruit-drama/story.json
+!stories/gentle-giant/story.json
+!stories/neon-rain/story.json
+!stories/night-camera/story.json
+!stories/paint-the-town/story.json
+!stories/pastel-hotel/story.json
+!stories/photo-with-depth/story.json
+!stories/red-map-line/story.json
+!stories/red-umbrella/story.json
+!stories/runner-in-a-car/story.json
+!stories/small-cat-big-dream/story.json
+!stories/small-magic/story.json
+!stories/thousand-balls/story.json
+!stories/tiny-bakers/story.json
+!stories/tower-for-sale/story.json
+!stories/toys-at-night/story.json
+!stories/whale-over-town/story.json
+!stories/whistling-cone/story.json
+# end

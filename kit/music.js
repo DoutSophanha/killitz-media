@@ -141,6 +141,8 @@ export const studio = async (seconds, bpm, write) => {
     /** A chord, one note shortly after the other. */
     roll: (b, notes, how = "keys", v = 1, gap = 0.04) => notes.forEach((n, i) => m[how](b + i * gap, n, v)),
     boom: (b, v = 1) => { osc(at(b), 92, "sine", 1 * v, 0.003, 1.3, L.fx, { end: 34 }); air(at(b), "lowpass", 900, 90, 0.5 * v, 0.002, 0.7, L.fx); },
+    /** An old hinge: many tiny ticks that rise. */
+    creak: (b, v = 1) => { for (let i = 0; i < 16; i++) { const k = i / 15; osc(at(b) + 0.42 * k ** 0.8, 210 + 190 * Math.sin(k * 2.6), "sawtooth", 0.1 * v * Math.sin(0.3 + k * 2.5), 0.002, 0.026, L.small, { end: 180 + 160 * k }); } },
     /** Air rushing past. Loudest exactly at `b`. */
     whoosh: (b, v = 1, len = 0.45) => air(at(b) - len * 0.7, "bandpass", 420, 2600, 0.42 * v, len * 0.7, len * 0.5, L.fx, 1.1),
     rise: (from, to, v = 1) => air(at(from), "bandpass", 300, 6500, 0.26 * v, (to - from) * beat, 0.03, L.fx, 1.4),

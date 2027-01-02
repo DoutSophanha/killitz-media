@@ -4,13 +4,14 @@ import { studio, wav } from "./music.js";
 
 const q = new URLSearchParams(location.search);
 const tall = q.has("tall"), W = tall ? 1080 : 1920, H = tall ? 1920 : 1080;
-const samples = +(q.get("samples") ?? 6), FPS = 60;
+const samples = +(q.get("samples") ?? 6);
 await Promise.all(["600 20px Geist", "500 20px 'Geist Mono'", "600 20px Fraunces"].map((f) => document.fonts.load(f)));
 const brand = await loadBrand();
 // The middle of the part that phone apps don't cover with their own buttons.
 const env = { W, H, tall, samples, brand, cx: W / 2, cy: tall ? 880 : 540 };
 
-const { default: film } = await import(`/styles/${q.get("film")}/film.js`);
+const { default: film } = await import(`/${q.get("film").includes("/") ? "" : "styles/"}${q.get("film")}/film.js`);
+const FPS = film.fps ?? 60;
 const draw = await film.make(env);
 
 const page = Object.assign(document.createElement("canvas"), { width: W, height: H });
@@ -90,7 +91,7 @@ window.picture = async (t, type = "image/jpeg") => {
   return text(await new Promise((ok) => view.toBlob(ok, type, 0.96)));
 };
 window.sound = async () => text(new Blob([wav(await studio(film.seconds, film.bpm, film.music))]));
-window.film = { seconds: film.seconds, bpm: film.bpm, poster: film.poster, rate: film.rate };
+window.film = { seconds: film.seconds, bpm: film.bpm, poster: film.poster, rate: film.rate, fps: FPS, small: film.small };
 if (q.has("play")) {
   const from = performance.now(), tick = () => (paint(((performance.now() - from) / 1000) % film.seconds), requestAnimationFrame(tick));
   tick();
