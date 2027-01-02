@@ -1,0 +1,32 @@
+// Gray rows of people stare at a big screen. One runner in color breaks it.
+import { clamp, corners, dot, ease, glow, mix, poly, rand, sky, span, story, tune, walker } from "../../kit/story.js";
+
+export default story({
+  line: "Not like the others.", bpm: 126, poster: 2.8,
+  music: (m, s) => { tune(m, { mood: "tense", key: 38, scale: "minor" }); m.every(s(1.4), s(3.1), 0.25, (b) => m.kick(b, 0.5)); m.boom(s(3.4), 1); m.hat(s(3.42), 1); m.roll(s(3.5), [62, 69, 74, 81], "bell", 0.8, 0.08); },
+  scene: ({ W, H, tall }) => {
+    const sw = tall ? 940 : 1180, sh = tall ? 760 : 610, sx = W / 2, sy = tall ? 830 : 365, shards = Array.from({ length: 46 }, (_, i) => { const a = rand(i) * 6.283, r = 0.12 + rand(i * 3) * 0.9; return { x: Math.cos(a) * r, y: Math.sin(a) * r, a, s: 26 + rand(i * 7) * 62, v: 0.5 + rand(i * 5), n: i }; });
+    const person = (ctx, x, y, k, body, skin) => { ctx.fillStyle = body; ctx.beginPath(); ctx.roundRect(x - 62 * k, y - 6 * k, 124 * k, 260 * k, [56 * k, 56 * k, 0, 0]); ctx.fill(); ctx.fillStyle = skin; ctx.fillRect(x - 15 * k, y - 34 * k, 30 * k, 40 * k); dot(ctx, x, y - 62 * k, 40 * k, skin); };
+    const warm = ["#ff7a4d", "#ffb52e", "#2fb6a5", "#8d6bff", "#ff5f8f"], lerp = (a, b, k) => { const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), q = p(b); return `rgb(${p(a).map((v, i) => Math.round(mix(v, q[i], k))).join()})`; };
+    return (ctx, t) => {
+      const hit = 3.4, boom = span(t, hit, hit + 0.9), e = ease.soft(boom), z = mix(1, 1.05, ease.inOut(span(t, 0, 3))), shake = t > hit ? Math.exp(-(t - hit) * 6) * 16 : 0;
+      ctx.translate(W / 2 + Math.sin(t * 70) * shake, H / 2 + Math.cos(t * 83) * shake); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); sky(ctx, W, H, lerp("#23272f", "#3a1d4d", e), lerp("#3a404b", "#a33a5c", e), lerp("#2b3038", "#7a2c56", e));
+      // the hall: pillars that run to the screen
+      for (let i = 0; i < 4; i++) for (const d of [-1, 1]) { const x = sx + d * (sw / 2 + 60 + i * i * 34 + i * 60), w = 24 + i * 16; ctx.fillStyle = lerp(["#454c58", "#3a404b", "#2e333c", "#21252c"][i], ["#c24a63", "#9c3a5c", "#6f2a50", "#4a1d42"][i], e); ctx.fillRect(d > 0 ? x : x - w, 0, w, H); }
+      glow(ctx, sx, sy, sw * 0.9, e ? "255,170,80" : "170,200,225", mix(0.45, 0.8, e)); ctx.fillStyle = "#14171c"; ctx.beginPath(); ctx.roundRect(sx - sw / 2 - 22, sy - sh / 2 - 22, sw + 44, sh + 44, 26); ctx.fill();
+      ctx.save(); ctx.beginPath(); ctx.roundRect(sx - sw / 2, sy - sh / 2, sw, sh, 12); ctx.clip();
+      if (t < hit) { const g = ctx.createLinearGradient(0, sy - sh / 2, 0, sy + sh / 2); g.addColorStop(0, "#c5d2dc"); g.addColorStop(1, "#8b9baa"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); const look = Math.sin(t * 1.3) * 40; ctx.fillStyle = "#eef3f6"; ctx.beginPath(); ctx.ellipse(sx, sy, 420, 205, 0, 0, 7); ctx.fill(); dot(ctx, sx + look, sy, 172, "#5d6c7b"); dot(ctx, sx + look, sy, 92, "#20262e"); dot(ctx, sx + look + 46, sy - 52, 26, "#eef3f6"); ctx.fillStyle = "rgba(30,40,50,.07)"; for (let y = sy - sh / 2; y < sy + sh / 2; y += 12) ctx.fillRect(0, y, W, 5); }
+      else { sky(ctx, W, H, "#ff6a4a", "#ff9a3c", "#ffd35c"); for (let i = 0; i < 18; i++) { const a = i * 0.349 + t * 0.06; poly(ctx, [[sx, sy + 30], [sx + Math.cos(a) * 1200, sy + 30 + Math.sin(a) * 1200], [sx + Math.cos(a + 0.17) * 1200, sy + 30 + Math.sin(a + 0.17) * 1200]], "rgba(255,255,255,.13)"); } dot(ctx, sx, sy + 90, 130 * ease.back(clamp(boom * 1.5)), "#fff2c4"); }
+      ctx.restore(); if (t >= hit) { ctx.fillStyle = "#20262e"; for (let i = 0; i < 26; i++) { const p = i / 26, side = i % 4, n = rand(i * 9), L = 40 + n * 74, u = (rand(i * 3) - 0.5); const [x, y, dx, dy] = side === 0 ? [sx + u * sw, sy - sh / 2, 0, 1] : side === 1 ? [sx + u * sw, sy + sh / 2, 0, -1] : side === 2 ? [sx - sw / 2, sy + u * sh, 1, 0] : [sx + sw / 2, sy + u * sh, -1, 0]; poly(ctx, [[x - dy * 46, y - dx * 46], [x + dy * 46, y + dx * 46], [x + dx * L * (side ? 1 : 0.5) + 14 * n, y + dy * L * (side ? 1 : 0.5)]], "#9fb0bf"); } }
+      const P = (i) => { const row = i; return row; }, back = tall ? 1210 : 742; for (let r = 0; r < 2; r++) { const k = 0.56 + r * 0.16, gap = 104 * k * 1.55, y = back + r * 62; for (let i = -14; i <= 14; i++) { const x = sx + (i + (r % 2) * 0.5) * gap; person(ctx, x, y, k, lerp(r ? "#5a626e" : "#68717d", warm[Math.abs(i * 2 + r) % 5], e * 0.8), lerp(r ? "#868e99" : "#949ca6", ["#f2bd94", "#b97b55", "#e0a27a"][Math.abs(i + r) % 3], e)); } }
+      const g0 = tall ? 1420 : 975; ctx.fillStyle = lerp("#4b525d", "#8c3a5f", e); ctx.fillRect(-100, g0 - 90, W + 200, H);
+      // the runner and the ball on a wire
+      const u = span(t, 0.9, 2.7), rx = mix(-260, W * (tall ? 0.36 : 0.36), ease.soft(u)), h = tall ? 600 : 560, run = t < 2.6, ang = mix(-0.6, -0.6 + 16.9, clamp((t - 1.9) / 1.2) ** 1.6), hx = rx + h * 0.2, hy = g0 - h * 0.97; glow(ctx, rx, g0 - h * 0.5, 420, "255,120,60", 0.5);
+      let bx, by; if (t < 3.1) { bx = hx + Math.cos(ang) * 290; by = hy + Math.sin(ang) * 190; } else { const q = span(t, 3.1, hit); bx = mix(hx - 240, sx, q); by = mix(hy - 105, sy, q) - Math.sin(q * 3.14) * 60; }
+      walker(ctx, rx, g0, h, { k: t * 1.9, run: run ? 1 : 0, stand: !run, coat: "#ff5a2e", pants: "#ffffff", shoes: "#ff5a2e", hair: "#5a1f12", skin: "#e8a57c", hand: run ? undefined : t < 3.15 ? [20, -100] : [28, -98], hand2: run ? undefined : t < 3.15 ? [18, -97] : [-24, -98], lean: run ? 0.1 : t < 3.15 ? -0.1 : 0 });
+      if (t > 1.9 && t < hit) { ctx.strokeStyle = "#ffd9c4"; ctx.lineWidth = 6; if (t < 3.1) { ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(bx, by); ctx.stroke(); for (let i = 1; i < 9; i++) dot(ctx, hx + Math.cos(ang - i * 0.16) * 290, hy + Math.sin(ang - i * 0.16) * 190, 50 - i * 4, `rgba(255,122,60,${0.3 - i * 0.03})`); } dot(ctx, bx, by, 54, "#ff5a2e"); dot(ctx, bx - 17, by - 18, 14, "#ffc2a6"); }
+      if (t >= hit) for (const p of shards) { const q = t - hit, x = sx + p.x * sw * 0.5 + Math.cos(p.a) * q * 560 * p.v, y = sy + p.y * sh * 0.5 + Math.sin(p.a) * q * 380 * p.v + q * q * 420; ctx.save(); ctx.translate(x, y); ctx.rotate(p.a + q * 3 * p.v); ctx.globalAlpha = clamp(2.2 - q); poly(ctx, [[-p.s * 0.6, p.s * 0.4], [p.s * 0.1, -p.s * 0.7], [p.s * 0.6, p.s * 0.5]], p.n % 3 ? "#dfe9f0" : "#9fb0bf"); ctx.restore(); }
+      for (let i = -6; i <= 6; i++) { const k = 1.7, x = sx + i * 196; person(ctx, x, (tall ? 1660 : 1125) + (Math.abs(i) % 2) * 18, k, lerp("#1b1e24", "#3a1539", e), lerp("#2c3038", "#54214c", e)); } ctx.setTransform(1, 0, 0, 1, 0, 0); corners(ctx, W, H, 0.5);
+    };
+  },
+});
