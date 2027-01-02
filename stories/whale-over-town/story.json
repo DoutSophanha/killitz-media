@@ -1,0 +1,64 @@
+{
+  "title": "The Whale Above the Roofs",
+  "group": "Animation",
+  "kind": "2D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Dream a size bigger.",
+  "idea": "A huge whale swims through the night sky, over a sleeping town. One child sees it.",
+  "famous": {
+    "what": "Fantasia 2000 (1999)",
+    "url": "https://en.wikipedia.org/wiki/Fantasia_2000"
+  },
+  "learn": [
+    "Take something heavy and let it fly.",
+    "Move it very slowly. Slow means big.",
+    "Put one small person below."
+  ],
+  "why": "It feels like a dream that you almost remember.",
+  "good": "sleep, children, books, music, travel",
+  "fields": [
+    {
+      "slot": "GIANT",
+      "label": "What flies",
+      "example": "a blue whale with small white spots"
+    },
+    {
+      "slot": "TOWN",
+      "label": "What is below",
+      "example": "a small town with pointed roofs"
+    },
+    {
+      "slot": "SEES",
+      "label": "Who sees it",
+      "example": "a child on a roof in an orange pajama"
+    },
+    {
+      "slot": "TRAIL",
+      "label": "What it leaves",
+      "example": "small drops that turn into stars"
+    }
+  ],
+  "look": "Soft 2D storybook illustration in deep blue, with a few yellow windows.",
+  "camera": "Wide, from the side. It moves a little slower than the whale.",
+  "light": "Moonlight. The belly of the whale is a bit brighter, from the lights of the town.",
+  "sound": "Long, deep whale calls, a harp, slow strings.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{TOWN} at night. {SEES} cannot sleep and looks up."
+    },
+    {
+      "time": "2–4 s",
+      "see": "A big shadow goes over the roofs. {GIANT} swims out of the clouds."
+    },
+    {
+      "time": "4–6 s",
+      "see": "It goes by, very close and very slow. The child waves."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The whale blows {TRAIL}, and swims toward the moon."
+    }
+  ],
+  "avoid": "A whale that moves fast. Water in the sky. Scary music."
+}
