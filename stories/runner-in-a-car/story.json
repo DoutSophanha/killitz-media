@@ -1,0 +1,65 @@
+{
+  "title": "The Runner Who Took a Car",
+  "group": "2.5D stories",
+  "kind": "2.5D",
+  "added": "2027-01-02T21:11:00+07:00",
+  "line": "Nice try, runner.",
+  "idea": "A tired runner on a hot road sees a car, and has a very bad idea.",
+  "famous": {
+    "what": "Fred Lorz and the marathon of 1904",
+    "url": "https://en.wikipedia.org/wiki/Fred_Lorz"
+  },
+  "learn": [
+    "Show the problem with the whole body: red face, heavy legs, big eyes.",
+    "Let the eyes move first, then the head, then the body.",
+    "Let the joke happen without a word. The voice says only the dry facts."
+  ],
+  "why": "Everybody knows the feeling of wanting to cheat a little. We laugh because we know it from ourselves.",
+  "good": "sport, cars and transport, delivery, fitness, energy drinks, apps that save time",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who is tired",
+      "example": "a marathon runner in a red shirt with a white headband"
+    },
+    {
+      "slot": "RIDE",
+      "label": "The easy way",
+      "example": "a very early open car with big wheels"
+    },
+    {
+      "slot": "PLACE",
+      "label": "The road",
+      "example": "a hot, dusty country road with round trees"
+    },
+    {
+      "slot": "WORDS",
+      "label": "The words we hear",
+      "example": "so he took a car"
+    }
+  ],
+  "look": "2.5D cartoon. {HERO} is a flat 2D drawing like a paper doll, with a thick dark outline and big round eyes. {RIDE}, the road and the hills are real 3D with soft clay colors and real shadows. Dust clouds are soft and round.",
+  "camera": "It runs next to the hero, drops low when the car arrives, and then drives along with it. It never stops.",
+  "light": "Hot midday sun, warm sand colors, blue sky with small clouds.",
+  "sound": "Funny brass and plucked strings, heavy steps and breath, an old horn, a rattling motor.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{PLACE}. {HERO} runs slower and slower, with the mouth wide open."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{RIDE} comes from behind. First the eyes of the hero go to the car, then the head."
+    },
+    {
+      "time": "4–6 s",
+      "see": "One jump, and the hero sits in the back seat. The words appear: {WORDS}."
+    },
+    {
+      "time": "6–8 s",
+      "see": "They drive on together. The hero waves at us like a winner."
+    }
+  ],
+  "avoid": "3D people, real sport logos or rings, accidents, modern cars, a hero who looks mean.",
+  "fact": "At the Olympic marathon in St. Louis in 1904, the runner Fred Lorz stopped after about nine miles and rode in his manager's car. Later he ran again, and crossed the finish line first. People found out, and Thomas Hicks became the winner."
+}
