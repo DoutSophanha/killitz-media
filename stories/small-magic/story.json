@@ -1,0 +1,64 @@
+{
+  "title": "The Kid Who Tries Magic",
+  "group": "Ads",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Believe a bit longer.",
+  "idea": "A kid in a cape tries to move things with magic. At the third try, it works.",
+  "famous": {
+    "what": "Volkswagen's \"The Force\" ad (2011)",
+    "url": "https://en.wikipedia.org/wiki/The_Force_(advertisement)"
+  },
+  "learn": [
+    "Three tries. Two fail.",
+    "The kid is completely serious.",
+    "The product makes the magic happen, and only we know it."
+  ],
+  "why": "We laugh and we hope at the same time.",
+  "good": "smart lamps, cars, remote controls, apps that do something by themselves",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who tries",
+      "example": "a serious kid with a red cape"
+    },
+    {
+      "slot": "TRIES",
+      "label": "What does not work",
+      "example": "a plant, then a sleeping dog"
+    },
+    {
+      "slot": "WORKS",
+      "label": "What finally works",
+      "example": "a floor lamp turns on by itself"
+    },
+    {
+      "slot": "HELPER",
+      "label": "Who really did it",
+      "example": "a parent with a phone in the next room"
+    }
+  ],
+  "look": "Clean 3D animation, soft clay, a cozy room in blue and warm colors.",
+  "camera": "At the height of the kid, from the front. Each try has the same picture, so the joke is clear.",
+  "light": "A dim evening room. Warm light fills it when the lamp goes on.",
+  "sound": "Big, serious film drums for each try. Silence when nothing happens. A bright bell when it works.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{HERO} lifts both hands toward the first of {TRIES}. Nothing happens."
+    },
+    {
+      "time": "2–4 s",
+      "see": "The next one. Nothing happens. The shoulders go down."
+    },
+    {
+      "time": "4–6 s",
+      "see": "One last try, with everything. {WORKS}."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The kid jumps back and looks at their own hands. Behind them: {HELPER}, with a small smile."
+    }
+  ],
+  "avoid": "A black helmet, or any costume or music from a famous space film. A kid who cries."
+}

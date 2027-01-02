@@ -1,0 +1,64 @@
+{
+  "title": "The Hard-Working Little Cat",
+  "group": "Social trends",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Small steps. Big love.",
+  "idea": "A wet kitten finds work, and brings a fish home to its mother.",
+  "famous": {
+    "what": "The AI cat family stories, the biggest story type on TikTok in 2026",
+    "url": "https://www.revid.ai/case-studies/tiktok-2026-year-in-review"
+  },
+  "learn": [
+    "Start with a sad picture that everybody understands.",
+    "Show the work in quick, short scenes.",
+    "End with a gift for somebody else, not for the hero."
+  ],
+  "why": "We want the small one to win. And it wins for somebody it loves.",
+  "good": "food, family brands, banks, pet shops, charity",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who works",
+      "example": "a small orange kitten"
+    },
+    {
+      "slot": "START",
+      "label": "The bad start",
+      "example": "alone in a cardboard box in the rain"
+    },
+    {
+      "slot": "WORK",
+      "label": "The job",
+      "example": "cooks bowl after bowl in a tiny noodle shop, with a chef hat"
+    },
+    {
+      "slot": "GIFT",
+      "label": "What it brings home",
+      "example": "a big fish with a red ribbon"
+    }
+  ],
+  "look": "Soft, warm 3D cartoon with big eyes. Cold blue at the start, warm orange at the end.",
+  "camera": "At the height of the kitten. Slow in the sad and happy parts, quick in the work part.",
+  "light": "Cold street light, then warm kitchen light, then a golden lamp at home.",
+  "sound": "A sad piano, then a quick, cheerful rhythm, then the same piano melody, but warm.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{HERO}, {START}. It shakes."
+    },
+    {
+      "time": "2–4 s",
+      "see": "It {WORK}. The bowls go out faster and faster."
+    },
+    {
+      "time": "4–6 s",
+      "see": "Evening. The kitten walks home with {GIFT}, which is bigger than itself."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The mother cat opens the door. They hug. A heart goes up."
+    }
+  ],
+  "avoid": "A hurt animal. Too much crying. A cat that changes its color between the scenes: use one picture as a reference."
+}
