@@ -1,0 +1,64 @@
+{
+  "title": "One Push Starts It All",
+  "group": "Ads",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "One push is enough.",
+  "idea": "Dominoes, a ball, a seesaw and a lamp. One touch, one shot.",
+  "famous": {
+    "what": "Honda's \"Cog\" ad (2003)",
+    "url": "https://en.wikipedia.org/wiki/Cog_(advertisement)"
+  },
+  "learn": [
+    "One thing starts the next. Never cut.",
+    "Use different moves: fall, roll, tip, fly.",
+    "Almost fail one time."
+  ],
+  "why": "Nobody can leave before the last piece falls.",
+  "good": "machines, software with many steps, cars, tools, science",
+  "fields": [
+    {
+      "slot": "START",
+      "label": "The first touch",
+      "example": "one finger pushes a domino"
+    },
+    {
+      "slot": "PARTS",
+      "label": "What it runs through",
+      "example": "colored wooden dominoes, a ball on a ramp, a seesaw"
+    },
+    {
+      "slot": "ALMOST",
+      "label": "Where it nearly stops",
+      "example": "the ball gets slow at the edge"
+    },
+    {
+      "slot": "END",
+      "label": "What happens last",
+      "example": "a lamp turns on"
+    }
+  ],
+  "look": "Clean 3D with real wood and painted toys, on a plain, warm floor.",
+  "camera": "One long shot from the side. It goes along with the action, and it is never late.",
+  "light": "Soft daylight. When {END}, the room gets darker and warm.",
+  "sound": "No music at first, only the real sounds: clack, roll, tip. The sounds turn into a rhythm. A warm chord at the end.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{START}. The row starts to fall."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{PARTS}. Each one starts the next, in one shot."
+    },
+    {
+      "time": "4–6 s",
+      "see": "{ALMOST}. Silence. Then it tips over."
+    },
+    {
+      "time": "6–8 s",
+      "see": "{END}."
+    }
+  ],
+  "avoid": "A cut. Parts that move without a reason. Car parts, like the real ad."
+}

@@ -1,0 +1,71 @@
+{
+  "title": "The Clean White Page",
+  "group": "Documentary",
+  "kind": "Paper",
+  "added": "2027-01-02T21:01:00+07:00",
+  "line": "Make it simple.",
+  "idea": "A very clean page explains one thing. A marker shows what to read, and a small drawing shows what it means.",
+  "famous": {
+    "what": "Vox explainer videos",
+    "url": "https://en.wikipedia.org/wiki/Vox_(website)"
+  },
+  "learn": [
+    "Ask one simple question at the start, and answer only that.",
+    "Mark the words on the page, so the eye knows where to look.",
+    "Turn the words into one small moving drawing."
+  ],
+  "why": "Clean pictures feel honest. People understand one idea fast, and they remember the drawing.",
+  "good": "schools, SaaS and apps, health, food, finance, anyone who has to explain something",
+  "fields": [
+    {
+      "slot": "QUESTION",
+      "label": "The question",
+      "example": "why does bread rise"
+    },
+    {
+      "slot": "WORDS",
+      "label": "The words to mark",
+      "example": "makes tiny bubbles of gas"
+    },
+    {
+      "slot": "DRAWING",
+      "label": "The small drawing",
+      "example": "a round dough that fills with bubbles and grows"
+    },
+    {
+      "slot": "COLORS",
+      "label": "Marker colors",
+      "example": "soft yellow, light blue and pink"
+    }
+  ],
+  "look": "A white page on a very light gray background. Big black serif title, lots of empty space, {COLORS} as marker lines. The drawing is flat and simple with one strong accent color.",
+  "camera": "Straight in front and perfectly calm. It moves from the page to the drawing in one soft slide.",
+  "light": "Bright and even, like a white studio. Only one very soft shadow under the page.",
+  "sound": "Light, friendly music with soft piano notes, a small pop for every marker line, one page turn.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "A clean white page with the question: {QUESTION}."
+    },
+    {
+      "time": "2–4 s",
+      "see": "A marker goes over the words: {WORDS}."
+    },
+    {
+      "time": "4–6 s",
+      "see": "The page slides away to the left and {DRAWING} comes in."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The drawing finishes its move. Much empty space above it."
+    }
+  ],
+  "avoid": "Dark colors, grain, more than one idea, small text, busy backgrounds.",
+  "edit": {
+    "pace": "Calm and even. One idea for each shot, one cut every 2 to 4 seconds, always on the start of a new sentence.",
+    "words": "Big black words on a light background, never more than six at a time. Mark the important word with a soft color.",
+    "moves": "Put people and things on a clean light background when you can. Slide from one idea to the next, all in the same direction.",
+    "color": "Bright and clean. White that is really white, soft contrast, one accent color in the whole video.",
+    "sound": "Light music at a low volume, small pops for words, and a clear voice in front."
+  }
+}

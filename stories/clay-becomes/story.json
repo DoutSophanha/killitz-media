@@ -1,0 +1,64 @@
+{
+  "title": "The Clay That Cannot Decide",
+  "group": "Animation",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Be whatever you want.",
+  "idea": "One ball of clay becomes a fish, a star and a heart, without a cut.",
+  "famous": {
+    "what": "The Sledgehammer music video (1986)",
+    "url": "https://en.wikipedia.org/wiki/Sledgehammer_(Peter_Gabriel_song)"
+  },
+  "learn": [
+    "One piece of clay, always the same.",
+    "Press it together before it becomes the next thing.",
+    "Keep the fingerprints and the small jumps."
+  ],
+  "why": "Your eyes wait for the next shape. That keeps people until the end.",
+  "good": "creative tools, schools, bakeries, brands that do many things",
+  "fields": [
+    {
+      "slot": "FIRST",
+      "label": "First shape",
+      "example": "a round ball"
+    },
+    {
+      "slot": "SECOND",
+      "label": "Second shape",
+      "example": "a blue fish"
+    },
+    {
+      "slot": "THIRD",
+      "label": "Third shape",
+      "example": "a yellow star"
+    },
+    {
+      "slot": "LAST",
+      "label": "The last shape",
+      "example": "a pink heart that beats"
+    }
+  ],
+  "look": "Real clay stop-motion. Soft fingerprints, small bumps, 12 pictures each second. Plain cream background.",
+  "camera": "Locked, straight on. The clay stays in the center.",
+  "light": "One soft light from the side, like on a small table. Light shadow on the background.",
+  "sound": "Soft, wet clay sounds, a funky bass, a pop for each new shape.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{FIRST}, made of orange clay. It wobbles."
+    },
+    {
+      "time": "2–4 s",
+      "see": "It presses together, stretches and becomes {SECOND}. It swims on the spot."
+    },
+    {
+      "time": "4–6 s",
+      "see": "It folds and becomes {THIRD}. It turns."
+    },
+    {
+      "time": "6–8 s",
+      "see": "It melts together one last time and becomes {LAST}."
+    }
+  ],
+  "avoid": "Smooth computer plastic. A cut between two shapes. Faces of real people."
+}
