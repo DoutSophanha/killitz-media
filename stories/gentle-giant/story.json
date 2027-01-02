@@ -1,0 +1,64 @@
+{
+  "title": "The Big One Is Kind",
+  "group": "Animation",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Big can be gentle.",
+  "idea": "A very big creature comes up behind a very small one, and brings a flower.",
+  "famous": {
+    "what": "The Iron Giant (1999)",
+    "url": "https://en.wikipedia.org/wiki/The_Iron_Giant"
+  },
+  "learn": [
+    "Make us a little afraid first.",
+    "Then let the big one do something very small.",
+    "The size stays, the feeling turns around."
+  ],
+  "why": "The surprise is not that it is big. The surprise is that it is gentle.",
+  "good": "big companies that want to sound friendly, toys, insurance, machines",
+  "fields": [
+    {
+      "slot": "BIG",
+      "label": "The giant",
+      "example": "a huge, soft, green creature with small ears"
+    },
+    {
+      "slot": "SMALL",
+      "label": "The small one",
+      "example": "a little round character with a red hat"
+    },
+    {
+      "slot": "PLACE",
+      "label": "Where",
+      "example": "a green meadow with flowers and hills"
+    },
+    {
+      "slot": "GIFT",
+      "label": "What it brings",
+      "example": "one pink flower"
+    }
+  ],
+  "look": "Clean 3D animation, soft clay, friendly round shapes, bright spring colors.",
+  "camera": "Low, at the height of the small one. It looks up when the giant comes.",
+  "light": "Sunny. The shadow of the giant falls over the small one first.",
+  "sound": "Happy birds. Deep steps that come closer. Silence. Then a soft, warm melody.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{SMALL} picks flowers in {PLACE}."
+    },
+    {
+      "time": "2–4 s",
+      "see": "The ground shakes. A big shadow falls over the grass."
+    },
+    {
+      "time": "4–6 s",
+      "see": "{BIG} stands there. {SMALL} does not move."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The giant bends down, very slowly, and holds out {GIFT}. A bird sits on its head."
+    }
+  ],
+  "avoid": "Teeth, claws and roaring. A robot, or a gray creature with a belly pattern like the famous ones."
+}

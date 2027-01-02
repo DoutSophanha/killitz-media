@@ -1,0 +1,64 @@
+{
+  "title": "The Fruit Soap Opera",
+  "group": "Social trends",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "To be continued.",
+  "idea": "A strawberry, a banana and a lime in a very serious love story.",
+  "famous": {
+    "what": "The 2026 fruit drama series",
+    "url": "https://en.wikipedia.org/wiki/Fruit_Love_Island"
+  },
+  "learn": [
+    "Play it completely straight. Nobody laughs.",
+    "Quick, hard zooms on each face.",
+    "Stop at the worst moment: to be continued."
+  ],
+  "why": "The feelings are real and the actors are fruit. People come back for the next part.",
+  "good": "food shops, juice, snacks, series for your page, restaurants",
+  "fields": [
+    {
+      "slot": "FIRST",
+      "label": "Who is hurt",
+      "example": "a strawberry with long eyelashes"
+    },
+    {
+      "slot": "SECOND",
+      "label": "Who did it",
+      "example": "a banana with a red rose"
+    },
+    {
+      "slot": "THIRD",
+      "label": "Who walks in",
+      "example": "a lime with an eyebrow up"
+    },
+    {
+      "slot": "PLACE",
+      "label": "Where",
+      "example": "a terrace by the sea at sunset"
+    }
+  ],
+  "look": "Glossy 3D cartoon. Fruit with faces, small arms and legs. Rich sunset colors, like a TV drama.",
+  "camera": "Calm two-shot first. Then very fast zooms onto one face after another. Tilted a little.",
+  "light": "Golden sunset. White flash at every shock.",
+  "sound": "Romantic piano, then a loud, dramatic chord for each zoom. A long, sad note at the end.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{PLACE}. {SECOND} gives {FIRST} a flower. They look into each other's eyes."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{THIRD} walks in. Fast zoom on the first face: shock."
+    },
+    {
+      "time": "4–6 s",
+      "see": "Fast zoom on the third: a cold smile. Fast zoom on the second: panic."
+    },
+    {
+      "time": "6–8 s",
+      "see": "One tear rolls down. The color goes away. Everything stops."
+    }
+  ],
+  "avoid": "Kissing, fighting or hitting. Names or faces of real TV people. Copying a series that exists."
+}
