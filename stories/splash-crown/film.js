@@ -1,0 +1,31 @@
+// A juice bottle lands in the water. The splash stands up like a crown, and fruit takes the place of the jewels.
+import { bunch, clay, corners, ease, glow, many, mix, orb, put, rand, sky, slab, span, story, THREE, tube, tune, world } from "../../kit/story.js";
+import { picture } from "../../kit/stage3d.js";
+
+export default story({
+  line: "Fresh, like royalty.", ink: "#0d4a57", bpm: 112, poster: 5.4,
+  music: (m, s) => { tune(m, { mood: "groove", key: 50 }); m.rise(s(0.2), s(1.25), 0.5); m.boom(s(1.3), 1); m.every(s(2.6), s(3.8), 0.25, (b, i) => m.drop(b, 0.5, 78 + (i % 5) * 2)); m.bell(s(3.9), 90, 1); },
+  scene: (env) => {
+    const s = world(env, { floor: clay("#4fc3cf", { roughness: 0.3, clearcoat: 0.5, clearcoatRoughness: 0.3 }), fov: 26, back: 1.75, exposure: 0.95, fill: "#9fdde2", light: { from: [4, 8, 5], strength: 2.3, reach: 5 }, panels: [[0, 7, 3, 9, 5, "#fff", 3], [-7, 2, 3, 2, 7, "#fff", 3], [6, 2, 2, 2, 7, "#fff3d0", 3]] }), far = env.tall ? 1.75 : 1;
+    s.scene.fog = new THREE.Fog("#c9f1ef", 9.5 * far, 24 * far);
+    const lathe = (p, m) => { const l = new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(p.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(70), 72), m); l.castShadow = l.receiveShadow = true; return l; };
+    const label = picture(1024, 420, (c, w, h) => { c.fillStyle = "#fff6e3"; c.fillRect(0, 0, w, h); for (const x of [256, 768]) { c.fillStyle = "#ff8a1f"; c.beginPath(); c.arc(x, h / 2 + 16, 108, 0, 7); c.fill(); c.fillStyle = "#ffb54a"; c.beginPath(); c.arc(x - 30, h / 2 - 18, 40, 0, 7); c.fill(); c.fillStyle = "#2f9e5c"; c.beginPath(); c.ellipse(x + 46, 82, 58, 24, -0.5, 0, 7); c.fill(); } });
+    const juice = clay("#ff8412", { roughness: 0.12, clearcoat: 1, sheen: 0 }), bottle = bunch(lathe([[0.02, 0], [0.34, 0.01], [0.43, 0.09], [0.44, 0.5], [0.44, 1.0], [0.38, 1.24], [0.2, 1.48], [0.16, 1.62]], juice), put(tube(0.449, 0.449, 0.56, clay("#fff", { map: label, roughness: 0.5 }), 72), 0, 0.62, 0), put(tube(0.2, 0.2, 0.2, clay("#1f8f57", { roughness: 0.35 })), 0, 1.72, 0), put(tube(0.185, 0.185, 0.05, clay("#fff6e3")), 0, 1.58, 0)); s.add(bottle);
+    // Crown: a wall of water with nine points.
+    const N = 8, U = 180, V = 24, water = new THREE.MeshPhysicalMaterial({ color: "#e2fbfb", roughness: 0.06, clearcoat: 1, transparent: true, opacity: 0.9, side: THREE.DoubleSide, envMapIntensity: 1.3 }), wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, U, V), water); wall.castShadow = true; wall.frustumCulled = false; s.add(wall);
+    const drops = many(new THREE.SphereGeometry(1, 20, 14), clay("#c8f5f6", { roughness: 0.05, clearcoat: 1 }), 90), rings = [0, 1, 2].map(() => { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.016, 10, 120), clay("#8fe0e6", { roughness: 0.1 })); r.rotation.x = Math.PI / 2; return s.add(r); }); s.add(drops);
+    const cut = (rind, flesh) => { const p = picture(256, 256, (c) => { c.fillStyle = "#fff4d8"; c.fillRect(0, 0, 256, 256); c.fillStyle = flesh; for (let i = 0; i < 8; i++) { const a = (i / 8) * 6.283; c.beginPath(); c.moveTo(128 + Math.cos(a + 0.39) * 14, 128 + Math.sin(a + 0.39) * 14); c.arc(128, 128, 104, a + 0.07, a + 0.72); c.closePath(); c.fill(); } }), f = clay("#fff", { map: p, roughness: 0.3, clearcoat: 0.5 }), d = tube(0.235, 0.235, 0.075, [clay(rind), f, f], 48); d.rotation.set(Math.PI / 2, 0.3, 0); return bunch(d); };
+    const berry = () => { const b = lathe([[0.01, -0.2], [0.1, -0.12], [0.17, 0.04], [0.13, 0.15], [0.01, 0.17]], clay("#e8283c", { roughness: 0.25, clearcoat: 0.8 })), g = bunch(b); for (let i = 0; i < 18; i++) { const y = -0.12 + rand(i) * 0.24, a = i * 2.4; put(orb(0.011, clay("#ffd870")), Math.cos(a) * (0.168 - Math.abs(y - 0.04) * 0.42), y, Math.sin(a) * (0.168 - Math.abs(y - 0.04) * 0.42), g); } for (let i = 0; i < 6; i++) { const l = put(orb(0.075, clay("#3fa553"), 1, 0.18, 0.42), Math.cos(i * 1.05) * 0.07, 0.18, Math.sin(i * 1.05) * 0.07, g); l.rotation.y = -i * 1.05; } return g; };
+    const blue = () => bunch(put(orb(0.13, clay("#3d4fa8", { roughness: 0.4 })), 0, 0, 0)), gems = Array.from({ length: N }, (_, i) => s.add([() => cut("#ff8a1f", "#ffa02e"), berry, () => cut("#63b33b", "#a8d94a"), berry, blue][i === 5 ? 4 : i % 4]()));
+    return (ctx, t, sub) => {
+      const fall = span(t, 0, 1.3), k = ease.soft(span(t, 1.3, 2.3)), rest = ease.inOut(span(t, 2.9, 3.9)), bob = Math.sin((t - 1.3) * 3) * 0.03 * k;
+      bottle.position.y = t < 1.3 ? mix(1.7, -0.2, fall ** 2) : mix(-0.2, -0.1, ease.back(span(t, 1.3, 2))) + bob; bottle.rotation.set(0, mix(-1.1, -1.57, k), mix(0.28, 0, span(t, 0.9, 1.5)));
+      const R = mix(0.5, 1.08, k), H = k * mix(1.25, 0.82, rest), tip = (a) => (0.5 - 0.5 * Math.cos(a * N)) ** 1.4, skin = (a, v) => { const r = R + v * v * 0.42 * k + (1 - v) ** 5 * 0.55, y = v ** 1.15 * H * (0.52 + 0.48 * tip(a)) + 0.005; return [Math.sin(a) * r, y, Math.cos(a) * r]; };
+      const p = wall.geometry.attributes.position; for (let j = 0, n = 0; j <= V; j++) for (let i = 0; i <= U; i++, n++) p.setXYZ(n, ...skin((i / U) * 6.28318, j / V)); p.needsUpdate = true; wall.geometry.computeVertexNormals(); wall.visible = k > 0.01;
+      gems.forEach((g, i) => { const a = ((i + 0.5) / N) * 6.28318, [x, y, z] = skin(a, 1), up = Math.sin(Math.min(1, span(t, 1.3, 3.5)) * Math.PI) * (0.55 + rand(i) * 0.5); g.visible = k > 0.05; g.position.set(x * 1.02, y + 0.08 + up, z * 1.02); g.rotation.set(up * 3, a * 0.55 + up * 2, up * 2); g.scale.setScalar(Math.min(1, k * 1.5)); });
+      drops.place((i, o) => { const a = rand(i) * 6.283, q = span(t, 1.3, 2.9 + rand(i * 3) * 0.9), r = 0.9 + q * (0.5 + rand(i * 7) * 1.1), y = Math.sin(q * Math.PI) * (0.8 + rand(i * 5) * 1.5); o.position.set(Math.sin(a) * r, y, Math.cos(a) * r); o.scale.setScalar(q > 0 && q < 1 ? 0.018 + rand(i * 9) ** 2 * 0.055 : 0.0001); });
+      rings.forEach((r, i) => { const q = span(t, 1.35 + i * 0.35, 4.6 + i * 0.5); r.visible = q > 0 && q < 1; r.scale.set(1.3 + q * 3.4, 1.3 + q * 3.4, 1 - q); });
+      sky(ctx, env.W, env.H, "#c9f1ef", "#c9f1ef"); glow(ctx, env.W * 0.5, 0, env.H * 0.5, "255,236,180", 0.9 * (1 - k), "source-over"); const a = mix(-0.3, 0.06, ease.inOut(span(t, 0.4, 3.9))); s.view([Math.sin(a) * 8.4, mix(1.9, 2.9, k), Math.cos(a) * 8.4], [0, env.tall ? 0.8 : 1.02, 0]); s.paint(ctx, sub); corners(ctx, env.W, env.H, 0.14, "0,90,110");
+    };
+  },
+});
