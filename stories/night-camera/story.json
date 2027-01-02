@@ -1,0 +1,64 @@
+{
+  "title": "The Garden Camera at 3 a.m.",
+  "group": "Social trends",
+  "kind": "3D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "What happens when you sleep?",
+  "idea": "A garden camera films what the animals do when nobody is there.",
+  "famous": {
+    "what": "The fake security camera clips, such as the bunnies on a trampoline",
+    "url": "https://kenerateai.com/blogs/viral-ai-video-trends"
+  },
+  "learn": [
+    "Make it look like a cheap camera: high, still, gray-green, with a clock.",
+    "Nothing happens for one second.",
+    "The animals stop and look at the camera."
+  ],
+  "why": "It feels as if we found it ourselves.",
+  "good": "cameras and smart homes, pet food, gardens, toys, hotels",
+  "fields": [
+    {
+      "slot": "ANIMALS",
+      "label": "Who comes",
+      "example": "two rabbits and a fox"
+    },
+    {
+      "slot": "TOY",
+      "label": "What they find",
+      "example": "a big round trampoline"
+    },
+    {
+      "slot": "GARDEN",
+      "label": "Where",
+      "example": "a garden with a wooden fence"
+    },
+    {
+      "slot": "WATCHER",
+      "label": "Who watches",
+      "example": "a raccoon that claps"
+    }
+  ],
+  "look": "Night camera picture in gray-green, grainy, a bit too bright in the middle, dark corners, fine lines.",
+  "camera": "Locked, high on the wall, wide lens, tilted a little. It never moves.",
+  "light": "Flat light from the camera itself. The eyes of the animals shine.",
+  "sound": "Quiet night hum and crickets. Springs of the trampoline. No music.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{GARDEN} at 03:12. Nothing moves."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{ANIMALS} walk in from the side and look at {TOY}."
+    },
+    {
+      "time": "4–6 s",
+      "see": "They jump, higher and higher. One does a flip. {WATCHER}."
+    },
+    {
+      "time": "6–8 s",
+      "see": "They all stop and look right at us."
+    }
+  ],
+  "avoid": "Telling people that it is real: add \"made with AI\". Hurt animals. Moving the camera."
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Warm Light in a Wet City",
+  "group": "Movies",
+  "kind": "2D",
+  "added": "2027-01-02T15:00:00+07:00",
+  "line": "Still open.",
+  "idea": "A dark, wet city of the future. One small noodle shop is still open.",
+  "famous": {
+    "what": "Blade Runner (1982)",
+    "url": "https://en.wikipedia.org/wiki/Blade_Runner"
+  },
+  "learn": [
+    "Night, rain and neon. The wet street doubles every light.",
+    "Put the future far away and a small human place close.",
+    "Let steam and rain fill the air."
+  ],
+  "why": "The big, cold city makes the small, warm place feel like home.",
+  "good": "restaurants, coffee, night shops, games, music",
+  "fields": [
+    {
+      "slot": "HERO",
+      "label": "Who walks there",
+      "example": "a person with a see-through umbrella"
+    },
+    {
+      "slot": "SHOP",
+      "label": "The warm place",
+      "example": "a tiny noodle shop with a red lamp"
+    },
+    {
+      "slot": "CITY",
+      "label": "The city",
+      "example": "very tall dark towers with pink and blue neon signs"
+    },
+    {
+      "slot": "AIR",
+      "label": "What is in the air",
+      "example": "thin rain and steam"
+    }
+  ],
+  "look": "Detailed 2D illustration, deep blue and purple night, pink and cyan neon, strong reflections on the ground.",
+  "camera": "Slow, level move from left to right. Something dark passes close to the lens now and then.",
+  "light": "Only signs and windows. Cold pink and blue far away, warm orange from the shop.",
+  "sound": "Rain, a far train, a slow synth melody. A small bell when the shop door opens.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "{CITY} at night, {AIR}. A flying light crosses far away."
+    },
+    {
+      "time": "2–4 s",
+      "see": "{HERO} walks past closed shops. The signs mirror on the wet ground."
+    },
+    {
+      "time": "4–6 s",
+      "see": "A warm light falls on {HERO}. It is {SHOP}."
+    },
+    {
+      "time": "6–8 s",
+      "see": "{HERO} sits down. Steam comes up from a bowl. The city goes on behind."
+    }
+  ],
+  "avoid": "Readable brand names on the signs. Guns and police. Daylight."
+}
