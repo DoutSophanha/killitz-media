@@ -1,0 +1,71 @@
+{
+  "title": "The Dark Case File",
+  "group": "Documentary",
+  "kind": "Paper",
+  "added": "2027-01-02T21:00:00+07:00",
+  "line": "Every file has a secret.",
+  "idea": "One lamp, one dark desk, one file. The camera finds the small thing that everybody missed.",
+  "famous": {
+    "what": "Making a Murderer (2015)",
+    "url": "https://en.wikipedia.org/wiki/Making_a_Murderer"
+  },
+  "learn": [
+    "Show the papers, not only the people who talk about them.",
+    "Give the viewer one new piece at a time, and let them guess.",
+    "Stay quiet and slow, so every small thing feels important."
+  ],
+  "why": "People love to solve a puzzle. When they see the proof with their own eyes, they stay until the end.",
+  "good": "true stories, news channels, podcasts, lawyers, security products, history",
+  "fields": [
+    {
+      "slot": "CASE",
+      "label": "What the file is about",
+      "example": "a missing slice of birthday cake"
+    },
+    {
+      "slot": "CLUE",
+      "label": "The words that matter",
+      "example": "the kitchen light was still on"
+    },
+    {
+      "slot": "PHOTO",
+      "label": "The photo on the desk",
+      "example": "a cake on a plate with one piece gone"
+    },
+    {
+      "slot": "MARK",
+      "label": "Color of the marks",
+      "example": "yellow marker and red pen"
+    }
+  ],
+  "look": "Real paper on a dark wooden desk, seen from above. Old typed pages, a brown folder, instant photos, a paper note. Dark brown and black, with {MARK} as the only strong colors. Fine film grain.",
+  "camera": "Straight from above, slow and heavy. It glides close over the page, stops on the words, then slides to the photo.",
+  "light": "One warm desk lamp that swings a little. Everything outside its round pool of light is almost black. Dust floats in the light.",
+  "sound": "Low, dark drone, a clock, paper sliding, a marker on paper, one soft deep hit for each clue.",
+  "shots": [
+    {
+      "time": "0–2 s",
+      "see": "A dark desk. The lamp swings and shows a file about {CASE}."
+    },
+    {
+      "time": "2–4 s",
+      "see": "Very close to the page. A marker slowly goes over the words that say: {CLUE}."
+    },
+    {
+      "time": "4–6 s",
+      "see": "The camera slides to a photo: {PHOTO}. A red pen draws a ring around the important part."
+    },
+    {
+      "time": "6–8 s",
+      "see": "The camera pulls back. File, photo and note lie together in the light, and the top of the picture goes dark."
+    }
+  ],
+  "avoid": "Blood, weapons, real people, real court papers. Shaky camera. Fast cuts.",
+  "edit": {
+    "pace": "Slow. One cut every 3 to 5 seconds. Hold on the important thing one second longer than feels normal.",
+    "words": "Small white words at the bottom. The name of a place and the date come in like a typewriter.",
+    "moves": "Slow push in on every still picture. A yellow marker goes over the words that matter, and a red ring around the important part of a photo.",
+    "color": "Dark and a little cold. Take out 30 percent of the color, lower the shadows, add a soft dark edge and fine grain. Keep faces natural.",
+    "sound": "A low drone under everything, one soft deep hit for a new fact, and two seconds of silence before the biggest one."
+  }
+}
