@@ -230,6 +230,8 @@ npm run dev      # open http://localhost:3000
 npm run build    # the finished site, in site/out/
 ```
 
+On Vercel, choose `site` as the root folder. The build there opens the prompts by itself, and every locked prompt is encrypted again in the pages.
+
 It reads the prompts and videos from this folder. Add a style here and it shows up there.
 
 ## More

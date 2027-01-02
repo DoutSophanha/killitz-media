@@ -1,9 +1,10 @@
 // Copies the videos, prompts, logo and fonts from the main folder into the site, so there is only one place to change them.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs"
+import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { GROUPS, loadStories } from "../../kit/stories.mjs"
 import { fill } from "../../kit/fill.mjs"
-import { OPEN, closedSources } from "../../kit/locked.mjs"
+import { OPEN, closedSources, links } from "../../kit/locked.mjs"
 import { small } from "./small.mjs"
 
 const site = path.resolve(import.meta.dirname, ".."), root = path.resolve(site, "..")
@@ -18,6 +19,11 @@ const copyMedia = (folder, id, files = VIDEO) => {
   }
 }
 
+// A web host such as Vercel gets the locked files only. It opens them for the build, and the pages close them again (src/lib/seal.ts).
+if (process.env.VERCEL && closedSources().length) {
+  const made = spawnSync(process.execPath, [path.join(root, "kit/unlock.mjs"), links[0]], { stdio: "inherit" })
+  if (made.status) process.exit(1)
+}
 const closed = closedSources()
 if (closed.length) {
   console.error(`${closed.length} prompts are still locked. Open them once with the link of our Instagram or X profile:\n\n  npm --prefix .. run unlock -- "<the link>"\n`)
