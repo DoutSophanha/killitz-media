@@ -1,0 +1,32 @@
+// Black shapes dance on strong flat colors. Only the shoes are white.
+import { dot, ease, mix, rand, span, story, tune } from "../../kit/story.js";
+
+// A pose is a list of joints in a body 100 high: hip, chest, head, then elbow and hand twice, knee and foot twice.
+const POSES = [
+  { hip: [0, -50], chest: [5, -76], head: [14, -94], a: [[-18, -88], [-30, -112]], b: [[26, -70], [44, -84]], c: [[-20, -32], [-32, -2]], d: [[22, -34], [20, 0]] },
+  { hip: [4, -48], chest: [-8, -72], head: [-20, -88], a: [[-30, -60], [-46, -42]], b: [[12, -88], [32, -106]], c: [[-10, -26], [-16, 0]], d: [[32, -46], [52, -28]] },
+  { hip: [0, -56], chest: [0, -82], head: [2, -102], a: [[-24, -96], [-22, -122]], b: [[24, -96], [26, -122]], c: [[-26, -42], [-44, -22]], d: [[22, -38], [42, -14]] },
+  { hip: [-6, -40], chest: [8, -62], head: [22, -78], a: [[-10, -78], [-30, -92]], b: [[30, -56], [48, -70]], c: [[-32, -36], [-34, 0]], d: [[18, -28], [34, 0]] },
+  { hip: [0, -52], chest: [-4, -78], head: [-2, -97], a: [[-26, -74], [-14, -54]], b: [[18, -84], [40, -78]], c: [[-16, -28], [-24, 0]], d: [[14, -28], [22, 0]] },
+];
+export default story({
+  line: "Your feet know.", bpm: 122, poster: 2.8, glowing: false,
+  music: (m, s) => { tune(m, { mood: "groove", key: 41, scale: "minor" }); m.every(0, m.beats, 0.5, (b, i) => m.hat(b + 0.25, 0.6)); },
+  scene: ({ W, H, tall }) => {
+    const ink = "#15121a", colors = ["#ff3f8e", "#19c26b", "#ffc400", "#7a3cf0", "#ff6a1f"], between = (p, q, k) => Object.fromEntries(Object.keys(p).map((n) => [n, p[n].map((v, i) => (Array.isArray(v) ? v.map((w, j) => mix(w, q[n][i][j], k)) : mix(v, q[n][i], k)))]));
+    const body = (ctx, x, y, h, p, style, face = 1) => { const s = h / 100; ctx.save(); ctx.translate(x, y); ctx.scale(s * face, s); Object.assign(ctx, { strokeStyle: ink, fillStyle: ink, lineCap: "round", lineJoin: "round" }); const L = (w, ...q) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(...q[0]); if (q.length === 3) { ctx.lineTo(...q[1]); } ctx.lineTo(...q.at(-1)); ctx.stroke(); }, [hx, hy] = p.hip, [cx, cy] = p.chest, [x0, y0] = p.head, tilt = Math.atan2(cx - hx, hy - cy);
+      for (const k of ["c", "d"]) { const sd = k === "c" ? -3.5 : 3.5; L(11, [hx + sd, hy], p[k][0]); const [q, f] = p[k], l = Math.hypot(f[0] - q[0], f[1] - q[1]), e = (l - 6) / l; L(8.5, q, [mix(q[0], f[0], e), mix(q[1], f[1], e)]); } for (const k of ["a", "b"]) { L(7, [cx + (k === "a" ? -4 : 4), cy + 1], p[k][0]); L(5.6, p[k][0], p[k][1]); dot(ctx, ...p[k][1], 4, ink); }
+      ctx.save(); ctx.translate((hx + cx) / 2, (hy + cy) / 2); ctx.rotate(tilt); ctx.beginPath(); ctx.moveTo(-10, -17); ctx.quadraticCurveTo(0, -20, 10, -17); ctx.quadraticCurveTo(7, 0, 9, 16); ctx.lineTo(-9, 16); ctx.quadraticCurveTo(-7, 0, -10, -17); ctx.fill(); if (style === "dress") { ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(8, 4); ctx.lineTo(24, 36); ctx.quadraticCurveTo(0, 42, -22, 34); ctx.fill(); } ctx.restore();
+      L(7, [cx, cy], [x0, y0]); ctx.beginPath(); ctx.ellipse(x0, y0 - 1, 8.4, 10, tilt, 0, 7); ctx.fill(); if (style === "dress") { ctx.beginPath(); ctx.moveTo(x0 - 4, y0 - 11); ctx.bezierCurveTo(x0 - 24, y0 - 16, x0 - 26, y0 + 4, x0 - 38, y0 + 2); ctx.bezierCurveTo(x0 - 26, y0 + 14, x0 - 12, y0 + 10, x0 - 2, y0 + 6); ctx.fill(); } else if (style === "curls") for (let i = 0; i < 11; i++) { const a = 2.5 + i * 0.42; dot(ctx, x0 + Math.cos(a) * 9.5, y0 - 3 + Math.sin(a) * 9.5, 5.4, ink); } else { ctx.beginPath(); ctx.ellipse(x0 - 1, y0 - 8, 10, 6, tilt, 3.1, 6.3); ctx.fill(); ctx.fillRect(x0 + 2, y0 - 10, 15, 3.4); }
+      // the only white thing: the shoes
+      for (const k of ["c", "d"]) { const [q, f] = p[k]; ctx.save(); ctx.translate(...f); ctx.rotate((Math.atan2(f[1] - q[1], f[0] - q[0]) - Math.PI / 2) * (f[1] < -6 ? 0.8 : 0)); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(-7, -13); ctx.lineTo(5, -13); ctx.quadraticCurveTo(8, -6, 17, -4.5); ctx.quadraticCurveTo(21, -3, 20, 2); ctx.lineTo(-8, 2); ctx.quadraticCurveTo(-9.5, -5, -7, -13); ctx.fill(); ctx.strokeStyle = "rgba(0,0,0,.28)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-8, -1); ctx.lineTo(20, -1); ctx.moveTo(4, -9); ctx.lineTo(9, -11); ctx.moveTo(7, -6.5); ctx.lineTo(12, -8.5); ctx.stroke(); ctx.restore(); } ctx.restore(); };
+    return (ctx, t) => {
+      const beat = (t * 122) / 60, n = Math.floor(beat), k = ease.inOut(Math.min(1, (beat - n) * 1.8)), pose = (o) => between(POSES[(n + o) % 5], POSES[(n + o + 1) % 5], k), cut = t < 1.45 ? 0 : t < 2.25 ? 1 : t < 3.75 ? 2 : 3, y = tall ? 1380 : 1000, c = colors[[0, 2, 1, 3][cut]]; ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "rgba(0,0,0,.1)"; ctx.fillRect(0, y - 20, W, H);
+      const spot = (x, h) => { ctx.fillStyle = "rgba(0,0,0,.2)"; ctx.beginPath(); ctx.ellipse(x, y + 4, h * 0.38, h * 0.025, 0, 0, 7); ctx.fill(); };
+      if (cut === 0) { ctx.fillStyle = "rgba(255,255,255,.14)"; for (let i = 0; i < 6; i++) { const r = ((t * 260 + i * 190) % 1140); ctx.lineWidth = 46; ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.arc(W * 0.5, H * 0.52, r, 0, 7); ctx.stroke(); } const h = tall ? 860 : 740; spot(W * 0.5, h); body(ctx, W * 0.5, y, h, between(POSES[0], POSES[4], Math.sin(t * 6) * 0.25 + 0.25), "dress"); }
+      else if (cut === 1) { const h = tall ? 1000 : 860; spot(W * 0.5, h); body(ctx, W * 0.5, y, h, pose(1), "cap"); }
+      else if (cut === 2) { const list = tall ? [[0.24, 560, "curls", 1], [0.76, 560, "dress", 3]] : [[0.16, 720, "curls", 3], [0.5, 640, "cap", 1], [0.84, 720, "dress", 4]]; const bands = ["#19c26b", "#ffc400", "#ff3f8e"]; list.forEach((_, i) => { ctx.fillStyle = bands[i]; ctx.fillRect((W / list.length) * i, 0, W / list.length + 1, H); ctx.fillStyle = "rgba(0,0,0,.1)"; ctx.fillRect((W / list.length) * i, y - 20, W / list.length + 1, H); }); list.forEach(([x, h, st, o], i) => { spot(W * x, h); body(ctx, W * x, y - Math.abs(Math.sin(beat * Math.PI)) * 24, h, pose(o), st, i === 2 ? -1 : 1); }); }
+      else { const jump = Math.sin(span(t, 3.75, 4.4) * Math.PI) * 90, h = tall ? 680 : 530; for (let i = 0; i < 5; i++) { const px = W * (0.5 + (i - 2) * (tall ? 0.24 : 0.17)); if (i === 2) continue; ctx.save(); ctx.globalAlpha = 0.16; body(ctx, px, y - 60, h * 0.8, pose(i + 1), ["cap", "curls", "", "dress", "cap"][i], i % 2 ? 1 : -1); ctx.restore(); } spot(W / 2, h); body(ctx, W * 0.5, y - 60 - jump - Math.abs(Math.sin(beat * Math.PI)) * 18, h, between(POSES[2], POSES[0], 0.16 + Math.sin(t * 7) * 0.16), "curls"); }
+    };
+  },
+});
